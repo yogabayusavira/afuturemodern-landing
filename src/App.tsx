@@ -151,7 +151,7 @@ export default function App() {
             </div>
             <div className="grid-3" style={{ marginTop: 'var(--gap-xl)' }}>
               <div className="principle-card">
-                <h3>For workers, not capitalists</h3>
+                <h3>Turning workers into owners</h3>
                 <p style={{ color: 'var(--muted)', fontSize: '15px' }}>Built by the people doing the work, structured to return value to those who create it.</p>
               </div>
               <div className="principle-card">
@@ -343,13 +343,13 @@ export default function App() {
               <div className="process-intro">
                 <p className="section-label">$BUILD with the best.</p>
                 <h2 style={{ marginBottom: 'var(--gap-md)' }}>How Future<br />Modern works</h2>
-                <p className="lead process-lead">Future Modern assembles handpicked teams around your project instead of flooding you with resumes. Submit your RFP and budget, review a curated set of qualified options, choose your lead, and track delivery in real time.</p>
+                <p className="lead process-lead">We're proving there's a better way to organize talent. One where equity, flexibility, and results aren't trade-offs. They're the structure.</p>
               </div>
               <div className="stack" style={{ gap: 'var(--gap-md)' }}>
                 {[
-                  { n: '01', title: 'Tell us about your project', body: 'Submit your RFP and budget. Our automated matcher narrows the field within the zone of possible agreement.' },
+                  { n: '01', title: 'Tell us about your project', body: 'Give us a description of your company, the goals you\'re working toward, and a timeline for execution. We\'ll work with you to find the right hire from our team to realize your vision.' },
                   { n: '02', title: 'Choose from 3–5 options', body: 'Not a flood of resumes. A curated set of qualified member teams, skill-filtered to your project.' },
-                  { n: '03', title: 'Pick your lead, stay in the loop', body: 'Once awarded, the team runs delivery independently while you stay aligned through milestones and updates.' },
+                  { n: '03', title: 'Pick your lead, stay in the loop', body: 'Once awarded, the team runs delivery alongside your organization while you stay aligned through milestones and updates.' },
                   { n: '04', title: 'Closeout and distribution', body: 'Once work is delivered and payment is collected, revenue is distributed automatically to the contributors who shipped it. Attribution and contribution records remain with the cooperative.' },
                 ].map(({ n, title, body }) => (
                   <div className="step-card" key={n}>
@@ -394,8 +394,8 @@ export default function App() {
               <p className="section-label">People-powered, exclusively</p>
               <h2 style={{ marginBottom: 'var(--gap-md)', maxWidth: '36ch' }}>The resumes speak for themselves.</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-md)', marginBottom: 'var(--gap-md)' }}>
-                <p className="lead" style={{ maxWidth: '100%' }}>The people who built this are already reputed in their fields. Top performers at the companies they passed through. Founding hires at platforms that went on to IPO. Engineers at Caltech, Berkeley, and the Smithsonian. Designers and writers at Columbia Records, Bad Boy, Mad Decent, Complex. Operators at Microsoft, Amazon, Lenovo, Bird, WebMD, and the LADWP.</p>
-                <p className="lead" style={{ maxWidth: '100%', fontSize: '16px', color: 'var(--fg)', fontWeight: 500 }}>$BUILD.Store is the platform we built so the next generation of that talent doesn't have to leave a half-dozen companies to be paid what their work is worth. The cooperative is the structure. The people are the proof.</p>
+                <p className="lead" style={{ maxWidth: '100%' }}>The people who built this are already reputed in their fields. Top performers at the companies they passed through. Founding hires at platforms that went on to IPO. <strong><span style={{ background: 'linear-gradient(90deg, #5B7BFF, #FF5DCB)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 800 }}>Engineers</span></strong> at Caltech, Berkeley, and the Smithsonian. <strong><span style={{ background: 'linear-gradient(90deg, #FF5DCB, #10D995)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 800 }}>Designers and Writers</span></strong> at Columbia Records, Bad Boy, Mad Decent, Complex. <strong><span style={{ background: 'linear-gradient(90deg, #10D995, #5B7BFF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 800 }}>Operators</span></strong> at Microsoft, Amazon, Lenovo, Bird, WebMD, and the LADWP.</p>
+                <p className="lead" style={{ maxWidth: '100%', fontSize: '16px', color: 'var(--fg)', fontWeight: 500 }}>$BUILD.Store is the platform we built so the next generation of that talent doesn't have to leave a half-dozen companies to be paid what their work is worth. The cooperative is the structure. The people are the proof. Full public launch is this fall, but we're already running projects on $BUILD.Store. <a href="#membership" style={{ textDecoration: 'underline dotted', textUnderlineOffset: '4px', color: 'inherit', cursor: 'pointer' }}>Join the whitelist</a> now to start.</p>
               </div>
               <div className="disclaimer-fine">Contributor affiliations are listed for context only and do not imply endorsement of Future Modern Builderberg LLC or $BUILD.Store.</div>
             </div>
@@ -470,13 +470,13 @@ export default function App() {
               <circle cx="1300" cy="280" r="2" fill="var(--accent)" opacity="0.2" />
             </svg>
           </div>
-          <section className="section" data-od-id="venture-labor" style={{ position: 'relative' }}>
+          <section className="section" data-od-id="venture-labor" style={{ position: 'relative', paddingBottom: 'calc(var(--gap-2xl) + var(--gap-lg))' }}>
             <div className="container">
               <p className="section-label">The contract</p>
               <h2 style={{ marginBottom: 'var(--gap-md)' }}>Venture Labor.</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-md)', marginBottom: 'var(--gap-lg)' }}>
                 <p className="lead" style={{ maxWidth: '100%' }}>Venture Capital pools money and goes looking for labor to multiply it. Venture Labor is the inversion. People who can do the work pool their skill and time, and the upside on what gets shipped belongs to the people who shipped it.</p>
-                <p className="lead" style={{ maxWidth: '100%', fontSize: '16px' }}>The phrase is honest about where we came from. Patrons used to buy into an artist's work to keep it moving until it sold. The tradition is real, and the controls around it were historically lazy: no point-of-sale discipline, contracts that read like favors, profit conversations that did not happen until the money was already gone. We kept the underlying idea and fixed the controls. We stopped pretending the labor was not equity.</p>
+                <p className="lead" style={{ maxWidth: '100%', fontSize: '16px' }}>The phrase is honest about where we came from. Patrons used to buy into an artist's work to keep it moving until it sold. The tradition is old, and the controls around it were historically lazy: no point-of-sale discipline, contracts that read like favors, profit conversations that did not happen until the money was already gone. We kept the underlying idea and fixed the controls. We understand that workers are creating the value and deserve the upside of their contributions.</p>
                 <p className="lead" style={{ maxWidth: '100%', color: 'var(--fg)', fontWeight: 500 }}>The cooperative is the structure. The people are the proof.</p>
               </div>
               <div className="compare-wrap">
@@ -486,7 +486,7 @@ export default function App() {
                     <p style={{ color: 'var(--muted)' }}>Capital seeks labor.</p>
                   </div>
                   <div className="compare-card vl">
-                    <h3 style={{ color: 'var(--accent)' }}>Venture Labor</h3>
+                    <h3 style={{ color: 'var(--green)' }}>Venture Labor</h3>
                     <p style={{ color: 'var(--muted)' }}>Labor creates ownership.</p>
                   </div>
                 </div>
@@ -500,16 +500,17 @@ export default function App() {
           </section>
 
           {/* ── Vetting Bar ── */}
-          <section className="section" data-od-id="vetting-bar" style={{ position: 'relative', borderTop: '1px solid var(--border)' }}>
-            <div className="container">
-              <div className="grid-2" style={{ alignItems: 'start' }}>
-                <div>
+          <section className="section vetting-bg" data-od-id="vetting-bar" role="region" aria-label="Vetting standards" style={{ position: 'relative', borderTop: '1px solid var(--border)', minHeight: '100vh', overflow: 'hidden', paddingTop: 'clamp(96px, 12vw, 160px)' }}>
+            <div className="vetting-overlay" />
+            <div className="container vetting-content">
+              <div style={{ display: 'flex', flexDirection: 'column', minHeight: '70vh' }}>
+                <div className="vetting-text">
                   <p className="section-label">The vetting bar</p>
                   <h2 style={{ marginBottom: 'var(--gap-md)' }}>Ideological as much as technical.</h2>
                   <p className="lead" style={{ maxWidth: '100%' }}>The failure mode of pooled labor is not the people who cannot do the work. It is the people who can do the work and will throw out the agreement the moment a check clears. We vet for that first. The craft we can teach. The values we cannot, and we have stopped trying.</p>
                 </div>
-                <div style={{ background: 'var(--surface-deep)', padding: 'var(--gap-lg)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', marginTop: 'var(--gap-md)' }}>
-                  <p className="lead" style={{ fontSize: '18px', color: 'var(--fg)', fontStyle: 'italic', lineHeight: '1.6', margin: 0 }}>
+                <div className="vetting-card vetting-card-reveal">
+                  <p className="lead">
                     "Anyone who can't handle money, in the sense that they throw out all ideals for it, is not one of us. We don't care how good they are."
                   </p>
                 </div>
@@ -518,7 +519,7 @@ export default function App() {
           </section>
 
           {/* ── People-Powered ── */}
-          <section className="section" data-od-id="people-powered" style={{ position: 'relative' }}>
+          <section className="section" data-od-id="people-powered" style={{ position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             {/* 4c. People-powered decor: ascending flow from bottom right */}
             <div className="decor-layer" aria-hidden="true" style={{
               maskImage: 'linear-gradient(to bottom, transparent 0%, black 25%, black 90%, transparent 100%)',
@@ -629,47 +630,47 @@ export default function App() {
           <section className="section" data-od-id="discipline-shift" style={{ position: 'relative', borderTop: '1px solid var(--border)', background: 'var(--surface-deep)' }}>
             <div className="container">
               <div className="grid-2">
-                <div>
+                <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                   <p className="section-label">The discipline</p>
                   <h2 style={{ marginBottom: 'var(--gap-sm)' }}>What we say no to.</h2>
                   <p className="lead" style={{ fontSize: '15px', marginBottom: 'var(--gap-lg)' }}>
                     Every refusal below is a discipline. The refusals produce the outcomes. Take one away and the model breaks.
                   </p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', flex: 1 }}>
                     {[
-                      "No bidding. No pay for access. Ever.",
-                      "No paid tiers. No sponsored listings. No boosted profiles.",
-                      "No cold closing. Every match is curated per skillset.",
-                      "No exit strategy. No dilution of cooperative ownership.",
-                      "No discounts. Rarity is the pricing model.",
-                      "No opaque compensation. Talent sees the gate before it fires."
-                    ].map((refusal, idx) => (
-                      <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: 'var(--gap-sm)', background: 'var(--surface)', padding: '12px 18px', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>
-                        <span style={{ color: 'var(--magenta)', fontWeight: 'bold', fontSize: '16px' }}>—</span>
-                        <span style={{ color: 'var(--fg)', fontSize: '14px', fontWeight: 500 }}>{refusal}</span>
+                      { title: "No pay for access.", desc: "Membership is earned by contribution, not cash." },
+                      { title: "No paid tiers.", desc: "Every member owns their own rate." },
+                      { title: "No sponsored listings.", desc: "Curation isn't an auction." },
+                      { title: "No boosted profiles.", desc: "Merit isn't a line item." },
+                      { title: "No selling data.", desc: "Trust is not a revenue stream." },
+                      { title: "No cold closing.", desc: "We pitch the work, not the close." },
+                      { title: "No exit strategy.", desc: "Ownership is permanent by design." },
+                      { title: "No discounts.", desc: "Value is set by the creator, not haggled by the buyer." },
+                      { title: "No confusion about compensation.", desc: "The split is published before the work starts." }
+                    ].map(({ title, desc }, idx) => (
+                      <div key={idx} style={{ background: 'var(--surface)', padding: '14px 18px', borderRadius: 'var(--radius)', border: '1px solid var(--border)', borderLeft: '3px solid var(--accent)', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <div style={{ color: 'var(--fg)', fontSize: '14px', fontWeight: 600, marginBottom: '3px' }}>{title}</div>
+                        <div style={{ color: 'var(--muted)', fontSize: '13px', lineHeight: '1.45' }}>{desc}</div>
                       </div>
                     ))}
-                    <p className="lead" style={{ fontStyle: 'italic', fontSize: '14px', marginTop: 'var(--gap-sm)', color: 'var(--muted)' }}>
-                      "We cold pitch to get in the door. We don't cold close. That's the whole difference."
-                    </p>
                   </div>
                 </div>
 
-                <div>
+                <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                   <p className="section-label">Structural Shift</p>
                   <h2 style={{ marginBottom: 'var(--gap-sm)' }}>What we changed</h2>
                   <p className="lead" style={{ fontSize: '15px', marginBottom: 'var(--gap-lg)' }}>
                     Concrete differences between the conventional freelance economy and the cooperative we built.
                   </p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-md)' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-md)', flex: 1 }}>
                     {[
                       { before: "Platform takes ~10–20%, agency takes a margin, contributor gets the residual.", now: "Contributors keep 85% of contract revenue. The 15% house cut funds shared infrastructure, not outside shareholders." },
-                      { before: "Direct contact info is a leak vector. Clients and contributors both hide it to keep the door open for off-platform deals.", now: "Admins scrub direct-contact info on the way out so contributors get attribution without becoming a circumvention target." },
-                      { before: "Each contributor pitches themselves cold. Quality of self-presentation drowns out quality of work.", now: "Members submit objective fields: price, timeline, work samples. Admins author the positioning narrative consistently." },
+                      { before: "Direct contact info is a leak vector. Clients and contributors both hide it to keep the door open for off-platform deals.", now: "Information is gated until engagement begins. Contributors get attribution without becoming a circumvention target." },
+                      { before: "Each contributor pitches themselves cold. Quality of self-presentation drowns out quality of work.", now: "Members submit objective fields: price, timeline, work samples. Executive Strategists author the positioning narrative consistently and honestly." },
                       { before: "Bidding platforms extract from both sides. Workers pay to be seen. Clients wade through 50+ proposals to find 3-5 matches.", now: "No bidding. No pay for access. The cooperative curates 3-5 qualified matches per skillset. Workers stay in delivery mode." },
                       { before: "When the contract closes, the relationship resets to zero. No equity, no compounding ownership.", now: "Contributors accrue $BUILD tokens on every shipped contract. Real attribution, real co-ownership, and real governance." }
                     ].map(({ before, now }, idx) => (
-                      <div key={idx} style={{ background: 'var(--surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      <div key={idx} style={{ background: 'var(--surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px', flex: 1 }}>
                         <div style={{ display: 'flex', gap: '8px', alignItems: 'baseline' }}>
                           <span className="pill" style={{ background: 'rgba(199, 34, 138, 0.1)', color: 'var(--magenta)', fontSize: '10px' }}>Before</span>
                           <span style={{ color: 'var(--muted)', fontSize: '13px', lineHeight: '1.4' }}>{before}</span>
