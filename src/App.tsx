@@ -71,7 +71,7 @@ export default function App() {
       <header className="topnav" data-od-id="topnav">
         <div className="container topnav-inner">
           <div className="logo">
-            <img src="/mr2sbkcq-turtle.png" alt="" style={{ height: '32px', width: 'auto' }} />
+            <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '32px', width: 'auto' }} />
             <div className="logo-text">
               <span className="logo-title">$BUILD<span>.</span>Store</span>
               <span className="logo-sub">FUTURE MODERN</span>
@@ -89,7 +89,7 @@ export default function App() {
       <div className={`mobile-overlay${mobileOpen ? ' open' : ''}`} id="mobileOverlay">
         <div className="mobile-overlay-header">
           <div className="logo">
-            <img src="/mr2sbkcq-turtle.png" alt="" style={{ height: '26px', width: 'auto' }} />
+            <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '26px', width: 'auto' }} />
             <div className="logo-text">
               <span className="logo-title">$BUILD<span>.</span>Store</span>
               <span className="logo-sub">FUTURE MODERN</span>
@@ -107,7 +107,7 @@ export default function App() {
 
         {/* ── Hero ── */}
         <section className="section hero" data-od-id="hero">
-          <video className="hero-video-bg" autoPlay muted loop playsInline preload="metadata" poster="/Hero Thumbnail.png">
+          <video className="hero-video-bg" autoPlay muted loop playsInline preload="metadata" poster="/images/pillars/hero-thumbnail.webp">
             <source src="/mr2tkz2i-0702.mp4" type="video/mp4" />
           </video>
           <div className="hero-overlay" />
@@ -751,38 +751,38 @@ export default function App() {
 
                   <div className="standing-grid-2col">
                     <InteractiveStandingCard
-                      photo="/Jamar McCarthy.jpg"
+                      photo="/images/team/jamar-mccarthy.webp"
                       tier="tier-champion"
                       hasSheen
                       name="Jamar"
                       role="Cooperative Builder • Strategist"
                     />
                     <InteractiveStandingCard
-                      photo="/Big Baby Gandhi.jpg"
+                      photo="/images/team/big-baby-gandhi.webp"
                       tier="tier-future-modernist"
                       name="Big Baby Gandhi"
                       role="Musician • Producer • PharmD • Marketing"
                     />
                     <InteractiveStandingCard
-                      photo="/Chibu O..jpg"
+                      photo="/images/team/chibu-o.webp"
                       tier="tier-future-modernist"
                       name="Chibu"
                       role="Data • Economist"
                     />
                     <InteractiveStandingCard
-                      photo="/Sunny Su.jpg"
+                      photo="/images/team/sunny-su.webp"
                       tier="tier-promotion"
                       name="Sunny"
                       role="Brand • UI/UX • Product Designer"
                     />
                     <InteractiveStandingCard
-                      photo="/Sahtyre.jpg"
+                      photo="/images/team/sahtyre.webp"
                       tier="tier-promotion"
                       name="Sahtyre"
                       role="Musician • VFX • Video Editing • 3D Design"
                     />
                     <InteractiveStandingCard
-                      photo="/Bayu.jpg"
+                      photo="/images/team/bayu.webp"
                       tier="tier-good-standing"
                       name="Bayu"
                       role="UI/UX • Marketing Funnel • Lead Gen"
@@ -857,7 +857,7 @@ export default function App() {
       <footer className="pagefoot">
         <div className="container pagefoot-inner">
           <div className="logo">
-            <img src="/mr2sbkcq-turtle.png" alt="" style={{ height: '24px', width: 'auto' }} />
+            <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '24px', width: 'auto' }} />
             <div className="logo-text">
               <span className="logo-title" style={{ fontSize: '14px' }}>$BUILD<span>.</span>Store</span>
               <span className="logo-sub" style={{ fontSize: '10px' }}>FUTURE MODERN</span>

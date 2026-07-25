@@ -893,7 +893,7 @@ h3 {
 /* ── Vetting Bar ──────────────────────────────────────── */
 .vetting-bg {
   background-color: var(--surface-deep);
-  background-image: url('/vetting-desktop.png');
+  background-image: url('/images/pillars/vetting-desktop.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -936,12 +936,14 @@ h3 {
 }
 
 .vetting-card-reveal {
-  opacity: 0;
-  transform: translateY(24px);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .vetting-card-reveal {
+    opacity: 0;
+    transform: translateY(24px);
     animation: vettingFadeUp 0.7s cubic-bezier(0.25, 1, 0.5, 1) 0.3s forwards;
   }
 }
@@ -959,7 +961,7 @@ h3 {
 
 @media (max-width: 768px) {
   .vetting-bg {
-    background-image: url('/vetting-mobile.png');
+    background-image: url('/images/pillars/vetting-mobile.webp');
   }
   .vetting-card {
     padding: var(--gap-sm) var(--gap-md);
@@ -1045,15 +1047,15 @@ h3 {
 }
 
 .pillar-card.card-stem::before {
-  background-image: url("/STEM.jpg");
+  background-image: url("/images/pillars/stem.webp");
 }
 
 .pillar-card.card-creative::before {
-  background-image: url("/Artist.jpg");
+  background-image: url("/images/pillars/artist.webp");
 }
 
 .pillar-card.card-pro::before {
-  background-image: url("/Professional Services.jpg");
+  background-image: url("/images/pillars/professional-services.webp");
 }
 
 /* Overlay for readability */
@@ -1412,7 +1414,7 @@ h3 {
   padding: var(--gap-2xl) var(--gap-xl);
   border: none;
   border-radius: 0;
-  background-image: url("/Final CTA bg.png");
+  background-image: url("/images/pillars/final-cta-bg.webp");
   background-size: cover;
   background-position: center;
   position: relative;
@@ -2270,11 +2272,11 @@ h3 {
 }
 
 .path-card.find-talent::before {
-  background-image: url("/Find Talent.jpg");
+  background-image: url("/images/pillars/find-talent.webp");
 }
 
 .path-card.build-team::before {
-  background-image: url("/Build  A Team.jpg");
+  background-image: url("/images/pillars/build-a-team.webp");
 }
 
 .path-card::after {

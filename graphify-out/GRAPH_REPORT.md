@@ -1,16 +1,16 @@
-# Graph Report - afuturemodern-landing  (2026-07-16)
+# Graph Report - afuturemodern-landing  (2026-07-25)
 
 ## Corpus Check
-- 25 files · ~1,398,925 words
+- 27 files · ~1,567,979 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 189 nodes · 188 edges · 17 communities (14 shown, 3 thin omitted)
+- 196 nodes · 193 edges · 20 communities (17 shown, 3 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3f37ee7c`
+- Built from commit: `9b7930f0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,13 +30,15 @@
 - [[_COMMUNITY_Community 12|Community 12]]
 - [[_COMMUNITY_Community 13|Community 13]]
 - [[_COMMUNITY_Community 16|Community 16]]
+- [[_COMMUNITY_Community 17|Community 17]]
+- [[_COMMUNITY_Community 18|Community 18]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `AFuture Modern Knowledge Base` - 24 edges
 2. `compilerOptions` - 18 edges
 3. `compilerOptions` - 16 edges
 4. `6b9895cc-9bd2-4987-8fc6-f482c91b6ca2 implementation handoff` - 14 edges
-5. `scripts` - 8 edges
+5. `scripts` - 9 edges
 6. `Ponytail` - 8 edges
 7. `Getting Started` - 5 edges
 8. `ProjectModal()` - 3 edges
@@ -54,15 +56,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (17 total, 3 thin omitted)
+## Communities (20 total, 3 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.08
 Nodes (24): Additional Venture Labor Terms, Advantages, AFuture Modern Knowledge Base, Brand, Values, and Strategic Direction, Comparison With Upwork, Fiverr, and Similar Platforms, Cooperative Structure and Venture Labor OS, Direct Labor versus Administration, Executive Summary (+16 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.11
-Nodes (18): devDependencies, @types/react, @types/react-dom, typescript, vite, @vitejs/plugin-react, name, private (+10 more)
+Cohesion: 0.17
+Nodes (11): devDependencies, @types/react, @types/react-dom, typescript, @vercel/toolbar, vite, @vitejs/plugin-react, name (+3 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.15
@@ -104,8 +106,16 @@ Nodes (5): app, __dirname, __filename, resend, upload
 Cohesion: 0.20
 Nodes (10): dependencies, concurrently, cors, dotenv, express, gsap, multer, react (+2 more)
 
+### Community 17 - "Community 17"
+Cohesion: 0.22
+Nodes (9): scripts, build, dev, dev:client, dev:server, prebuild, preview, start (+1 more)
+
+### Community 18 - "Community 18"
+Cohesion: 0.50
+Nodes (3): builds, routes, version
+
 ## Knowledge Gaps
-- **137 isolated node(s):** `name`, `private`, `version`, `type`, `dev` (+132 more)
+- **142 isolated node(s):** `name`, `private`, `version`, `type`, `dev` (+137 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -114,12 +124,12 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `Community 16` to `Community 1`?**
   _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Why does `scripts` connect `Community 17` to `Community 1`?**
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **What connects `name`, `private`, `version` to the rest of the system?**
-  _137 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _142 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.08 - nodes in this community are weakly interconnected._
-- **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.14705882352941177 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**

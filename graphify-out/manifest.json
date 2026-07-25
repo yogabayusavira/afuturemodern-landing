@@ -5,18 +5,18 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1783051841.3077462,
-    "ast_hash": "078b3f477bbbb7405780500972581405",
+    "mtime": 1784904108.2009146,
+    "ast_hash": "c9713e7bbf48905f89237ae1f885310e",
     "semantic_hash": ""
   },
   "server/index.js": {
-    "mtime": 1783053579.764403,
-    "ast_hash": "ef8d3342e338d5f435d2e8533822a764",
+    "mtime": 1784904108.2039132,
+    "ast_hash": "4dab1e86863265d7dd3f11af5128fcf4",
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1784221199.328614,
-    "ast_hash": "4d519ee12d0e52e676a47b680c104b5e",
+    "mtime": 1784941736.9732032,
+    "ast_hash": "cde2d34aaad4613fb351b98a96186001",
     "semantic_hash": ""
   },
   "src/components/ProjectModal.tsx": {
@@ -70,8 +70,8 @@
     "semantic_hash": ""
   },
   "vite.config.ts": {
-    "mtime": 1783046070.009221,
-    "ast_hash": "c37058796cf7b54cd97b960bdd630682",
+    "mtime": 1784904108.2069123,
+    "ast_hash": "e9ec17aa5a6911e50ec0de8c5e1990f0",
     "semantic_hash": ""
   },
   ".agents/rules/graphify.md": {
@@ -105,83 +105,23 @@
     "semantic_hash": ""
   },
   "future-modern-landing.html": {
-    "mtime": 1784221201.4419727,
-    "ast_hash": "1baf6a9a22880af57b364a4a08aef6c4",
+    "mtime": 1784904108.190912,
+    "ast_hash": "df7d9068c422d6b5c2d78f317e2fedbf",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1783617006.7449737,
-    "ast_hash": "e790bfa2aec4a20f19956bf1e70527de",
+    "mtime": 1784941879.3801014,
+    "ast_hash": "aedc51faa3127dce102a6f99043da67e",
     "semantic_hash": ""
   },
   "launcher-overview.html": {
-    "mtime": 1784221135.7768955,
-    "ast_hash": "8702dcdbadf6448debaa75271ff69801",
-    "semantic_hash": ""
-  },
-  "public/mr2sbkcq-turtle.png": {
-    "mtime": 1782928034.0,
-    "ast_hash": "8216b6353158d954ae6618c2d05a8bf3",
+    "mtime": 1784904108.1929128,
+    "ast_hash": "e741fd093e33f2bc6f2737ebd7cdeb6c",
     "semantic_hash": ""
   },
   "public/mr2tkz2i-0702.mp4": {
     "mtime": 1782930152.0,
     "ast_hash": "327c4d6e33bc357bdf236c0d89cf9348",
-    "semantic_hash": ""
-  },
-  "public/Artist.jpg": {
-    "mtime": 1783333399.1112492,
-    "ast_hash": "8aef1243993b9d47ba9b28df745402c5",
-    "semantic_hash": ""
-  },
-  "public/Bayu.jpg": {
-    "mtime": 1743177229.7293162,
-    "ast_hash": "0ba9a5a2e94ffe6791bb92ddf742cc3a",
-    "semantic_hash": ""
-  },
-  "public/Big Baby Gandhi.jpg": {
-    "mtime": 1783336915.368289,
-    "ast_hash": "7d0621b6efd8e9f8774637845116315b",
-    "semantic_hash": ""
-  },
-  "public/Big Baby Gandhi1.jpg": {
-    "mtime": 1783336644.551191,
-    "ast_hash": "789f792f40bd540d7255ceecf094c775",
-    "semantic_hash": ""
-  },
-  "public/Chibu O..jpg": {
-    "mtime": 1783339180.948064,
-    "ast_hash": "d16f2ee44b03e1d8fd4bea5c31f25525",
-    "semantic_hash": ""
-  },
-  "public/Jamar McCarthy.jpg": {
-    "mtime": 1783336686.0805683,
-    "ast_hash": "b6676c037496d0e6e8c408743e76d80a",
-    "semantic_hash": ""
-  },
-  "public/Professional Services.jpg": {
-    "mtime": 1783333752.96464,
-    "ast_hash": "1000e6dd2db7904fada515764f9210eb",
-    "semantic_hash": ""
-  },
-  "public/STEM.jpg": {
-    "mtime": 1783333380.8208296,
-    "ast_hash": "cadbc59e90e1552a0854b6998f1f626f",
-    "semantic_hash": ""
-  },
-  "public/Sahtyre.jpg": {
-    "mtime": 1783339215.3652325,
-    "ast_hash": "86dacf856889a7204fe99e39cb649350",
-    "semantic_hash": ""
-  },
-  "public/Sunny Su.jpg": {
-    "mtime": 1783336683.7486863,
-    "ast_hash": "802d3762663bf4ba96694cc54b802fbd",
-    "semantic_hash": ""
-  },
-  "public/Final CTA bg.png": {
-    "mtime": 1783339544.1962159,
-    "ast_hash": "05885b2e7bad398b6658f4bf91ef44af",
     "semantic_hash": ""
   },
   ".claude/settings.json": {
@@ -200,113 +140,188 @@
     "semantic_hash": ""
   },
   "src/data/portfolio.ts": {
-    "mtime": 1783615665.3204262,
-    "ast_hash": "e1713e23a4f5740743b420029375e25c",
+    "mtime": 1784941771.02935,
+    "ast_hash": "cea3a0164fb8510b018500a6989310f5",
     "semantic_hash": ""
   },
-  "public/Build  A Team.jpg": {
-    "mtime": 1783473723.4359977,
-    "ast_hash": "2a1a12199fe684e54e24c581a803753c",
+  "vercel.json": {
+    "mtime": 1784904108.2059133,
+    "ast_hash": "9a912efdc48a41c0de290f5b9595fb6d",
     "semantic_hash": ""
   },
-  "public/Find Talent.jpg": {
-    "mtime": 1783473664.7606547,
-    "ast_hash": "6c0d3f1d0566d6edcf0373670b325c7e",
+  "clients-request.md": {
+    "mtime": 1784904108.187912,
+    "ast_hash": "c3ffe26fe1b610c674e32f8df5aa3e99",
     "semantic_hash": ""
   },
-  "public/Hero Thumbnail.png": {
-    "mtime": 1783617042.576552,
-    "ast_hash": "2ac685ff0d9fcda7b66ce17ece981098",
+  "vercel-deploy-log.txt": {
+    "mtime": 1784904108.204914,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
   },
-  "public/works/advanced-welding-solutions.webp": {
-    "mtime": 1783614084.277362,
+  "public/images/brand/rare-infinity.svg": {
+    "mtime": 1784941945.4160564,
+    "ast_hash": "34039f23c4002012c879083a1b46dff2",
+    "semantic_hash": ""
+  },
+  "public/images/brand/turtle-logo.png": {
+    "mtime": 1784941945.4150586,
+    "ast_hash": "8216b6353158d954ae6618c2d05a8bf3",
+    "semantic_hash": ""
+  },
+  "public/images/pillars/artist.webp": {
+    "mtime": 1784941996.34826,
+    "ast_hash": "4afe5bde6b9c1986e6227f9272c541af",
+    "semantic_hash": ""
+  },
+  "public/images/pillars/build-a-team.webp": {
+    "mtime": 1784942009.9952958,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "public/images/pillars/find-talent.webp": {
+    "mtime": 1784942009.0627637,
+    "ast_hash": "5ebdd7e0fc573018be4044c808d4f464",
+    "semantic_hash": ""
+  },
+  "public/images/pillars/professional-services.webp": {
+    "mtime": 1784942002.1758547,
+    "ast_hash": "0a6f6c7c9a773fa9474862b5aef1f16f",
+    "semantic_hash": ""
+  },
+  "public/images/pillars/stem.webp": {
+    "mtime": 1784941989.57431,
+    "ast_hash": "107157a46140be7a6beea1e3b715908e",
+    "semantic_hash": ""
+  },
+  "public/images/pillars/final-cta-bg.webp": {
+    "mtime": 1784941851.1363766,
+    "ast_hash": "7f87c8c242246879cdafbba7f4b4df41",
+    "semantic_hash": ""
+  },
+  "public/images/pillars/hero-thumbnail.webp": {
+    "mtime": 1784941851.48085,
+    "ast_hash": "8aac6ee124dc6daac817a4468777768c",
+    "semantic_hash": ""
+  },
+  "public/images/pillars/vetting-desktop.webp": {
+    "mtime": 1784941851.9480975,
+    "ast_hash": "e24557100fcdabe862e81065985b3dbc",
+    "semantic_hash": ""
+  },
+  "public/images/pillars/vetting-mobile.webp": {
+    "mtime": 1784941852.392068,
+    "ast_hash": "74b52c9f7a3ebd40450e62003d9e21fa",
+    "semantic_hash": ""
+  },
+  "public/images/team/bayu.webp": {
+    "mtime": 1784942006.8175602,
+    "ast_hash": "2c9fd561307da834d44ec13156326409",
+    "semantic_hash": ""
+  },
+  "public/images/team/big-baby-gandhi.webp": {
+    "mtime": 1784942005.5403936,
+    "ast_hash": "bed770304c78defa27be0470e9b57633",
+    "semantic_hash": ""
+  },
+  "public/images/team/chibu-o.webp": {
+    "mtime": 1784942005.6016161,
+    "ast_hash": "ec2d29f647cb1b44573d9bd84301a798",
+    "semantic_hash": ""
+  },
+  "public/images/team/jamar-mccarthy.webp": {
+    "mtime": 1784942005.4405656,
+    "ast_hash": "7d3b6d0ad80072de3091c37feedbf7f3",
+    "semantic_hash": ""
+  },
+  "public/images/team/sahtyre.webp": {
+    "mtime": 1784942005.7372415,
+    "ast_hash": "4322b72b179869fc50bf3d65c0ee564d",
+    "semantic_hash": ""
+  },
+  "public/images/team/sunny-su.webp": {
+    "mtime": 1784942005.6629922,
+    "ast_hash": "c999960fc988eefc5057d2c293fa8959",
+    "semantic_hash": ""
+  },
+  "public/images/works/advanced-welding-solutions.webp": {
+    "mtime": 1784941945.49793,
     "ast_hash": "436ec69f33b93c11107064a016ee477b",
     "semantic_hash": ""
   },
-  "public/works/bear-paw-consulting.png": {
-    "mtime": 1783614328.9805336,
-    "ast_hash": "d6f31010426df6d0ed7f51e9a8172878",
+  "public/images/works/bear-paw-consulting.webp": {
+    "mtime": 1784941989.0768895,
+    "ast_hash": "462f4e87a1d676925f97489e74dd622a",
     "semantic_hash": ""
   },
-  "public/works/catalog.webp": {
-    "mtime": 1783583061.6721122,
+  "public/images/works/catalog.webp": {
+    "mtime": 1784941945.5458813,
     "ast_hash": "4186c4f0b899ed2e41ca80d89464d40a",
     "semantic_hash": ""
   },
-  "public/works/dossiers.webp": {
-    "mtime": 1783583061.6746309,
+  "public/images/works/dossiers.webp": {
+    "mtime": 1784941945.5558808,
     "ast_hash": "aa45907fc17066b15f4ec59999cf5a4a",
     "semantic_hash": ""
   },
-  "public/works/giver-marketing.png": {
-    "mtime": 1783615228.4336853,
-    "ast_hash": "f313525626d074a72a10cc234f78369e",
+  "public/images/works/giver-marketing.webp": {
+    "mtime": 1784941989.4685981,
+    "ast_hash": "682fe532f3af7710b3040273b7a414f4",
     "semantic_hash": ""
   },
-  "public/works/immigrantly.webp": {
-    "mtime": 1783583061.6766305,
+  "public/images/works/immigrantly.webp": {
+    "mtime": 1784941945.5628798,
     "ast_hash": "a596a35986f7bb80930854a12fa662da",
     "semantic_hash": ""
   },
-  "public/works/laser-reach.png": {
-    "mtime": 1783613611.5602555,
-    "ast_hash": "4a51186d0e5e5b37edc2f1f33dd9218c",
+  "public/images/works/laser-reach.webp": {
+    "mtime": 1784941989.9220252,
+    "ast_hash": "1f859ea6f5892330d0f6a52eaa30bdf2",
     "semantic_hash": ""
   },
-  "public/works/music-nerd.png": {
-    "mtime": 1783614246.9322822,
-    "ast_hash": "4e12b1fcfca2f1773e58488f39e3068f",
+  "public/images/works/music-nerd.webp": {
+    "mtime": 1784941990.321903,
+    "ast_hash": "6c8be4e34e7f31918917a7c12d88b1fe",
     "semantic_hash": ""
   },
-  "public/works/southern-power-fund.webp": {
-    "mtime": 1783583061.677688,
+  "public/images/works/southern-power-fund.webp": {
+    "mtime": 1784941945.5986621,
     "ast_hash": "f3a812bd1a72b9b9b6a42794a2e25e8d",
     "semantic_hash": ""
   },
-  "public/works/the-utilize-project.png": {
-    "mtime": 1783614361.732408,
-    "ast_hash": "675a34cde188a6699c7558566a3a5986",
+  "public/images/works/the-utilize-project.webp": {
+    "mtime": 1784941990.6791208,
+    "ast_hash": "9a00a96717bca31f451dc6b11acd516e",
     "semantic_hash": ""
   },
-  "public/works/the-utilize-project.webp": {
-    "mtime": 1783614577.39834,
-    "ast_hash": "00368a560d53fd18e1b674984cf21547",
+  "public/images/works/think-sys.webp": {
+    "mtime": 1784941991.058705,
+    "ast_hash": "cc8521f4b26b7628b843311c1ecf6d19",
     "semantic_hash": ""
   },
-  "public/works/think-sys.png": {
-    "mtime": 1783614186.9345844,
-    "ast_hash": "17d6e6367cbe793d941586a589549451",
+  "public/images/works/url-collective.webp": {
+    "mtime": 1784941991.4646442,
+    "ast_hash": "f1b0506cda8aafbefd43c0a25fab8747",
     "semantic_hash": ""
   },
-  "public/works/url-collective.png": {
-    "mtime": 1783615339.8130124,
-    "ast_hash": "5eb89d9f5016ab22916c36a1e3a71dae",
+  "public/images/works/url-media.webp": {
+    "mtime": 1784941991.8907099,
+    "ast_hash": "16a1b162b0f092898603244c2bc67efa",
     "semantic_hash": ""
   },
-  "public/works/url-media.png": {
-    "mtime": 1783615156.9158912,
-    "ast_hash": "a55a799940f8401e035edc42f2478bf6",
+  "public/images/works/us-weed-channel.webp": {
+    "mtime": 1784941992.219849,
+    "ast_hash": "1c1f14b0e7714e8b5020c2d433d6224a",
     "semantic_hash": ""
   },
-  "public/works/urlcollective.webp": {
-    "mtime": 1783583061.6781971,
-    "ast_hash": "1ead84de5bbc887a199e0f8e0215c83c",
-    "semantic_hash": ""
-  },
-  "public/works/us-weed-channel.jpg": {
-    "mtime": 1783614542.6355195,
-    "ast_hash": "f4e53c70a7436fc4c947e81266afc848",
-    "semantic_hash": ""
-  },
-  "public/works/vision2050.webp": {
-    "mtime": 1783583061.6792088,
+  "public/images/works/vision2050.webp": {
+    "mtime": 1784941945.6680627,
     "ast_hash": "28be271cd4a522192d3679139cb692be",
     "semantic_hash": ""
   },
-  "public/works/visitthecapitol.jpg": {
-    "mtime": 1783614120.1653712,
-    "ast_hash": "b28e34efce0c7164a3367f0d69566987",
+  "public/images/works/visitthecapitol.webp": {
+    "mtime": 1784941992.3379557,
+    "ast_hash": "d6f3b0c5579cf25120bb904db48355a0",
     "semantic_hash": ""
   }
 }
