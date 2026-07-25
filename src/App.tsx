@@ -146,7 +146,7 @@ export default function App() {
             <p className="section-label">About Future Modern</p>
             <div style={{ marginBottom: 'var(--gap-xl)', maxWidth: '72ch' }}>
               <h2 style={{ marginBottom: 'var(--gap-md)' }}>The world's first <span style={{ background: 'linear-gradient(90deg, var(--accent), var(--magenta), var(--green))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Venture Labor Cooperative.</span></h2>
-              <p className="lead" style={{ maxWidth: '100%' }}>Future Modern is a cooperative talent agency of creatives... scientists, operating at the intersection of art, tech and culture to deliver creative strategy, managed services, and labor solutions through a nexus of 1,000+ members and partners, many with Unicorn startup, FAANG, and Fortune 500 experience.</p>
+              <p className="lead" style={{ maxWidth: '100%' }}>Future Modern is a cooperative talent agency operating at the intersection of art, tech and culture to deliver creative strategy, managed services, and labor solutions through a nexus of 1,000+ members and partners, many with Unicorn startup, FAANG, and Fortune 500 experience.</p>
               <p className="lead" style={{ maxWidth: '100%', marginTop: 'var(--gap-sm)', fontStyle: 'italic', fontSize: '15px', color: 'var(--magenta)' }}>We're not trying to be special. We are special. We don't care if anyone sees it.</p>
             </div>
             <div className="grid-3" style={{ marginTop: 'var(--gap-xl)' }}>
@@ -172,7 +172,7 @@ export default function App() {
             <p className="section-label">Background</p>
             <div style={{ marginBottom: 'var(--gap-xl)', maxWidth: '72ch' }}>
               <h2 style={{ marginBottom: 'var(--gap-md)' }}>Why we built this</h2>
-              <p className="lead" style={{ maxWidth: '100%' }}>Every worker knows the shape of the deal they'd stay for.</p>
+              <p className="lead" style={{ maxWidth: '100%' }}>Every worker knows the deal worth staying for.</p>
             </div>
 
             <div className="grid-2" style={{ gap: 'var(--gap-md)', marginBottom: 'var(--gap-md)' }}>
@@ -238,7 +238,7 @@ export default function App() {
 
             <div style={{ maxWidth: '48ch', margin: 'var(--gap-xl) auto 0', textAlign: 'center' }}>
               <p className="lead" style={{ fontSize: '20px', color: 'var(--muted)', fontStyle: 'italic' }}>
-                "We looked. We stopped looking. So we built it." — Jamar McCarthy
+                "We looked. We couldn't find it. So we built it." — Jamar McCarthy
               </p>
             </div>
           </div>
@@ -343,7 +343,7 @@ export default function App() {
               <div className="process-intro">
                 <p className="section-label">$BUILD with the best.</p>
                 <h2 style={{ marginBottom: 'var(--gap-md)' }}>How Future<br />Modern works</h2>
-                <p className="lead process-lead">We're proving there's a better way to organize talent. One where equity, flexibility, and results aren't trade-offs. They're the structure.</p>
+                <p className="lead process-lead">We're proving there's a better way to organize talent. One where equity, flexibility, and results are built into the structure.</p>
               </div>
               <div className="stack" style={{ gap: 'var(--gap-md)' }}>
                 {[
@@ -395,7 +395,7 @@ export default function App() {
               <h2 style={{ marginBottom: 'var(--gap-md)', maxWidth: '36ch' }}>The resumes speak for themselves.</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-md)', marginBottom: 'var(--gap-md)' }}>
                 <p className="lead" style={{ maxWidth: '100%' }}>The people who built this are already reputed in their fields. Top performers at the companies they passed through. Founding hires at platforms that went on to IPO. <strong><span style={{ background: 'linear-gradient(90deg, #5B7BFF, #FF5DCB)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 800 }}>Engineers</span></strong> at Caltech, Berkeley, and the Smithsonian. <strong><span style={{ background: 'linear-gradient(90deg, #FF5DCB, #10D995)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 800 }}>Designers and Writers</span></strong> at Columbia Records, Bad Boy, Mad Decent, Complex. <strong><span style={{ background: 'linear-gradient(90deg, #10D995, #5B7BFF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 800 }}>Operators</span></strong> at Microsoft, Amazon, Lenovo, Bird, WebMD, and the LADWP.</p>
-                <p className="lead" style={{ maxWidth: '100%', fontSize: '16px', color: 'var(--fg)', fontWeight: 500 }}>$BUILD.Store is the platform we built so the next generation of that talent doesn't have to leave a half-dozen companies to be paid what their work is worth. The cooperative is the structure. The people are the proof. Full public launch is this fall, but we're already running projects on $BUILD.Store. <a href="#membership" style={{ textDecoration: 'underline dotted', textUnderlineOffset: '4px', color: 'inherit', cursor: 'pointer' }}>Join the whitelist</a> now to start.</p>
+                <p className="lead" style={{ maxWidth: '100%', fontSize: '16px', color: 'var(--fg)', fontWeight: 500 }}>$BUILD.Store is the platform we built so the next generation of that talent doesn't have to leave a half-dozen companies to be paid what their work is worth. The cooperative is the structure. The people are the proof. Full public launch is this fall, but we're already running projects on $BUILD.Store. Apply for the whitelist <a href="#membership" style={{ textDecoration: 'underline dotted', textUnderlineOffset: '4px', color: 'inherit', cursor: 'pointer' }}>here</a>.</p>
               </div>
               <div className="disclaimer-fine">Contributor affiliations are listed for context only and do not imply endorsement of Future Modern Builderberg LLC or $BUILD.Store.</div>
             </div>
@@ -507,7 +507,7 @@ export default function App() {
                 <div className="vetting-text">
                   <p className="section-label">The vetting bar</p>
                   <h2 style={{ marginBottom: 'var(--gap-md)' }}>Ideological as much as technical.</h2>
-                  <p className="lead" style={{ maxWidth: '100%' }}>The failure mode of pooled labor is not the people who cannot do the work. It is the people who can do the work and will throw out the agreement the moment a check clears. We vet for that first. The craft we can teach. The values we cannot, and we have stopped trying.</p>
+                  <p className="lead" style={{ maxWidth: '100%' }}>The failure of pooled labor is not the people who cannot do the work. It's the people who do and will throw out the agreement the moment a check clears. We vet for that first. The craft we can teach. The values we cannot, and we have stopped trying.</p>
                 </div>
                 <div className="vetting-card vetting-card-reveal">
                   <p className="lead">
@@ -542,12 +542,12 @@ export default function App() {
                   <p className="section-label">What "people-powered" means</p>
                   <h2 style={{ marginBottom: 'var(--gap-sm)' }}>Four commitments that define the model.</h2>
                   <p className="lead" style={{ fontSize: '15px', color: 'var(--muted)', marginBottom: 'var(--gap-lg)', maxWidth: '100%', lineHeight: '1.6' }}>
-                    Future Modern is a worker-owned cooperative designed to reverse wealth extraction from labor. By combining managed services with software-driven coordination, we run on a lean 15% house cut that funds shared operations, routing 85% of revenue straight to the contributors.
+                    Future Modern is a worker-owned cooperative. We combine managed services with technology, running on a lean 15% operations fee that sends 85% of revenue straight to the people doing the work.
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-md)' }}>
                     {[
                       { title: 'Earned, not bought', body: "Access is earned through invitation, application and vetting, or contribution to the cooperative's infrastructure. The whitelist is not for sale." },
-                      { title: 'Admin-authored framing', body: 'Members submit objective fields — price, timeline, work samples. The cooperative authors positioning so the work speaks for itself, not the cold-pitch voice.' },
+                      { title: 'Admin-authored framing', body: 'Members submit objective fields: price, timeline, work samples. The cooperative authors positioning so the work speaks for itself.' },
                       { title: '85% to the people who shipped', body: 'Eighty-five percent of all client revenue goes directly to the member teams who delivered the work.' },
                       { title: 'Attribution is permanent', body: 'The ledger compounds across years. Contributions do not reset to zero when a contract closes.' },
                     ].map(({ title, body }) => (
@@ -642,7 +642,7 @@ export default function App() {
                       { title: "No paid tiers.", desc: "Every member owns their own rate." },
                       { title: "No sponsored listings.", desc: "Curation isn't an auction." },
                       { title: "No boosted profiles.", desc: "Merit isn't a line item." },
-                      { title: "No selling data.", desc: "Trust is not a revenue stream." },
+                      { title: "No selling user's personal data.", desc: "Trust is not a revenue stream." },
                       { title: "No cold closing.", desc: "We pitch the work, not the close." },
                       { title: "No exit strategy.", desc: "Ownership is permanent by design." },
                       { title: "No discounts.", desc: "Value is set by the creator, not haggled by the buyer." },
