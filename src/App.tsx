@@ -238,7 +238,7 @@ export default function App() {
 
             <div style={{ maxWidth: '48ch', margin: 'var(--gap-xl) auto 0', textAlign: 'center' }}>
               <p className="lead" style={{ fontSize: '20px', color: 'var(--muted)', fontStyle: 'italic' }}>
-                "We looked. We couldn't find it. So we built it." — Jamar McCarthy
+                "We looked. We couldn't find it. So we built it."
               </p>
             </div>
           </div>
