@@ -117,7 +117,7 @@ export default function App() {
               <h1><span ref={dollarRef} className="hero-dollar" aria-hidden="true">$</span>BUILD<br />A TEAM</h1>
             </div>
             <p className="lead" style={{ marginInline: 'auto', maxWidth: '62ch' }}>
-              Build a handpicked team from our network of experienced STEM, Creative Media, and Professional Services contributors.
+              Build a handpicked team from our network of experienced STEM, Creative Media, and Professional Services providers.
             </p>
             <div className="hero-cta">
               <button className="btn btn-primary" onClick={() => setProjectModalOpen(true)}>Start a project</button>
