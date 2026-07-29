@@ -355,7 +355,7 @@ export default function App() {
               <div className="process-intro">
                 <p className="section-label">$BUILD with the best.</p>
                 <h2 style={{ marginBottom: 'var(--gap-md)' }}>How Future<br />Modern works</h2>
-                <p className="lead process-lead">We're proving there's a better way to organize talent. One where equity, flexibility, and results are built into the structure.</p>
+                <p className="lead process-lead">The biggest issue with most platforms is a race to the bottom which is why we vet our members and clients. We're proving there's a better way to organize talent.</p>
               </div>
               <div className="stack" style={{ gap: 'var(--gap-md)' }}>
                 {[
