@@ -587,7 +587,7 @@ export default function App() {
                       <div className="waterfall-progress-bg">
                         <div className="waterfall-progress-fill accent-green" style={{ width: '85%' }}></div>
                       </div>
-                      <p className="waterfall-subtext">No agency middlemen. No stacked platform taxes. Paid directly to the contributors who ship the code, design, and services.</p>
+                      <p className="waterfall-subtext">No stacked platform taxes. No hidden cuts. Paid directly to the contributors who ship the code, design, and services.</p>
                     </div>
 
                     {/* 15% Bar */}
