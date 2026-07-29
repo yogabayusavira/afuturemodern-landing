@@ -507,7 +507,7 @@ export default function App() {
                 <div className="vetting-text">
                   <p className="section-label">The vetting bar</p>
                   <h2 style={{ marginBottom: 'var(--gap-md)' }}>Ideological as much as technical.</h2>
-                  <p className="lead" style={{ maxWidth: '100%' }}>The failure of pooled labor is not the people who cannot do the work. It's the people who do and will throw out the agreement the moment a check clears. We vet for that first. The craft we can teach. The values we cannot, and we have stopped trying.</p>
+                  <p className="lead" style={{ maxWidth: '100%' }}>The failure of pooled labor is not the people who cannot do the work. It's the people who do and disregard the agreement the moment a check clears. We vet for that first. The craft we can teach. The values we cannot, and we have stopped trying.</p>
                 </div>
                 <div className="vetting-card vetting-card-reveal">
                   <p className="lead">
