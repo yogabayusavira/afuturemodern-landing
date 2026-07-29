@@ -60,7 +60,7 @@ export default function ExperimentShowcase({ items }: Props) {
   }
 
   return (
-    <section className="section experiment-section" data-od-id="experiments"
+    <section className="section experiment-section" data-od-id="experiments" id="portfolio"
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
     >

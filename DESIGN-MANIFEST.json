@@ -4,13 +4,11 @@
   "entryFile": "index.html",
   "sourceFiles": {
     "all": [
-      "future-modern-landing.html",
       "index.html",
       "mr2sbkcq-turtle.png",
       "mr2tkz2i-0702.mp4"
     ],
     "html": [
-      "future-modern-landing.html",
       "index.html"
     ],
     "css": [],
@@ -22,24 +20,17 @@
   },
   "screens": [
     {
-      "file": "future-modern-landing.html",
-      "role": "landing-page",
-      "implementationNote": "Preserve visual hierarchy, responsive behavior, and interactive states from this screen."
-    },
-    {
       "file": "index.html",
-      "role": "launcher-overview",
-      "implementationNote": "Use this as the navigation/overview entry only; implement each linked screen file as its own route/surface."
+      "role": "landing-page",
+      "implementationNote": "Primary React SPA entry point. Built from src/App.tsx via Vite."
     }
   ],
   "screenFilePolicy": {
-    "mode": "screen-file-first",
-    "entryFileRole": "launcher-overview",
+    "mode": "single-entry",
+    "entryFileRole": "landing-page",
     "rules": [
-      "Each distinct user-facing screen or surface must be delivered and implemented as its own file/route.",
-      "If a landing page is present or requested, keep it in landing.html and do not merge it into the product app screen.",
-      "When multiple HTML screens exist, index.html is a launcher/overview only; it must not be treated as the combined final UI.",
-      "Keep product app screens, landing pages, platform screens, and OS widget surfaces separate in production code."
+      "index.html is the sole entry point — Vite builds from it, the server serves it.",
+      "The full page UI is rendered via React (src/App.tsx), not static HTML."
     ]
   },
   "appModules": [

@@ -436,6 +436,7 @@ h3 {
 }
 
 .topnav-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -485,6 +486,9 @@ h3 {
 }
 
 .topnav nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   gap: var(--gap-lg);
   align-items: center;
@@ -515,7 +519,18 @@ h3 {
   padding: 9px 18px;
 }
 
-/* ── Mobile overlay ──────────────────────────────────── */
+@media (max-width: 960px) {
+  .topnav nav {
+    display: none;
+  }
+  .topnav .nav-actions {
+    display: none;
+  }
+  .nav-toggle {
+    display: block;
+  }
+}
+
 .nav-toggle {
   display: none;
   background: none;

@@ -77,6 +77,12 @@ export default function App() {
               <span className="logo-sub">FUTURE MODERN</span>
             </div>
           </div>
+          <nav>
+            <a href="#about">About</a>
+            <a href="#how-it-works">How We Work</a>
+            <a href="#manifesto">Philosophy</a>
+            <a href="#portfolio">Portfolio</a>
+          </nav>
           <div className="nav-actions" style={{ gap: 'var(--gap-md)', paddingRight: '4px' }}>
             <button className="btn btn-join" onClick={() => setTalentModalOpen(true)}>Join the cooperative</button>
             <button className="btn btn-primary" onClick={() => setProjectModalOpen(true)}>Start a project</button>
@@ -97,7 +103,13 @@ export default function App() {
           </div>
           <button className="close-btn" onClick={() => setMobileOpen(false)}>✕</button>
         </div>
-        <div style={{ marginTop: 'var(--gap-xl)', display: 'flex', flexDirection: 'column', gap: 'var(--gap-sm)' }}>
+        <nav style={{ marginBottom: 'var(--gap-lg)' }}>
+          <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
+          <a href="#how-it-works" onClick={() => setMobileOpen(false)}>How We Work</a>
+          <a href="#manifesto" onClick={() => setMobileOpen(false)}>Philosophy</a>
+          <a href="#portfolio" onClick={() => setMobileOpen(false)}>Portfolio</a>
+        </nav>
+        <div style={{ marginTop: 'var(--gap-md)', display: 'flex', flexDirection: 'column', gap: 'var(--gap-sm)' }}>
           <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={() => { setMobileOpen(false); setProjectModalOpen(true) }}>Start a project</button>
           <button className="btn btn-join" style={{ width: '100%', justifyContent: 'center' }} onClick={() => { setMobileOpen(false); setTalentModalOpen(true) }}>Join the cooperative</button>
         </div>
@@ -141,7 +153,7 @@ export default function App() {
         </section>
 
         {/* ── About ── */}
-        <section className="section" data-od-id="about">
+        <section className="section" data-od-id="about" id="about">
           <div className="container">
             <p className="section-label">About Future Modern</p>
             <div style={{ marginBottom: 'var(--gap-xl)', maxWidth: '72ch' }}>
@@ -273,7 +285,7 @@ export default function App() {
           </svg>
 
           {/* ── Purpose & Vision ── */}
-          <section className="section" data-od-id="purpose-vision" style={{ position: 'relative', zIndex: 1 }}>
+          <section className="section" data-od-id="purpose-vision" id="purpose" style={{ position: 'relative', zIndex: 1 }}>
             <div className="container">
               <div className="grid-2">
                 <div>
@@ -470,7 +482,7 @@ export default function App() {
               <circle cx="1300" cy="280" r="2" fill="var(--accent)" opacity="0.2" />
             </svg>
           </div>
-          <section className="section" data-od-id="venture-labor" style={{ position: 'relative', paddingBottom: 'calc(var(--gap-2xl) + var(--gap-lg))' }}>
+          <section className="section" data-od-id="venture-labor" id="venture-labor" style={{ position: 'relative', paddingBottom: 'calc(var(--gap-2xl) + var(--gap-lg))' }}>
             <div className="container">
               <p className="section-label">The contract</p>
               <h2 style={{ marginBottom: 'var(--gap-md)' }}>Venture Labor.</h2>
@@ -500,7 +512,7 @@ export default function App() {
           </section>
 
           {/* ── Vetting Bar ── */}
-          <section className="section vetting-bg" data-od-id="vetting-bar" role="region" aria-label="Vetting standards" style={{ position: 'relative', borderTop: '1px solid var(--border)', minHeight: '100vh', overflow: 'hidden', paddingTop: 'clamp(96px, 12vw, 160px)' }}>
+          <section className="section vetting-bg" data-od-id="vetting-bar" id="manifesto" role="region" aria-label="Vetting standards" style={{ position: 'relative', borderTop: '1px solid var(--border)', minHeight: '100vh', overflow: 'hidden', paddingTop: 'clamp(96px, 12vw, 160px)' }}>
             <div className="vetting-overlay" />
             <div className="container vetting-content">
               <div style={{ display: 'flex', flexDirection: 'column', minHeight: '70vh' }}>
