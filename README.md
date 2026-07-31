@@ -1,26 +1,46 @@
-﻿# A Future Modern — Landing Page
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/graph.svg?title=Future%20Modern&subtitle=The%20world%27s%20first%20Venture%20Labor%20Cooperative&logo=react&mode=dark&theme=zinc&accent=ec4899&titleColor=ffffff&subtitleColor=a1a1aa" />
+    <img alt="Future Modern" src="https://shieldcn.dev/header/graph.svg?title=Future%20Modern&subtitle=The%20world%27s%20first%20Venture%20Labor%20Cooperative&logo=react&mode=light&theme=zinc&accent=be185d&titleColor=18181b&subtitleColor=52525b" />
+  </picture>
+</p>
 
-The public landing page for [A Future Modern](https://afuturemodern.com) — a **Venture Labor Cooperative** where creative talent collectively owns the platforms and services they build.
+<p align="center">
+  <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/github/stars/yogabayusavira/afuturemodern-landing.svg?variant=secondary&label=Stars" alt="GitHub stars" /></a>
+  <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/github/last-commit/yogabayusavira/afuturemodern-landing.svg?variant=secondary&label=Last%20commit" alt="Last commit" /></a>
+  <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/badge/website-afuturemodern.com-ec4899.svg?variant=secondary" alt="Website" /></a>
+  <a href="https://github.com/yogabayusavira/afuturemodern-landing"><img src="https://shieldcn.dev/badge/PRs-welcome-brightgreen.svg?variant=secondary" alt="PRs welcome" /></a>
+</p>
 
-## What Is A Future Modern?
+---
 
-A Future Modern is a **member-owned cooperative network** for creative talent and service clients. It operates on a *Venture Labor* model: workers earn equity and token rewards ($BUILD) instead of just gig pay. The mission is to capture surplus value and return it to the people who create it.
-
-**Core model:**
-- **Revenue waterfall** — 85% to direct labor, 12% to active administration, 3% to cooperative treasury
-- **$BUILD token** — fixed supply, 95% distributed to members
-- **Quarterly work proposals** — members commit Effective Weeks, get guaranteed pay + token rewards
-- **Democratic governance** — members vote, moderate, and earn equity. Membership is earned, not sold
-
-**Values:** Provenance, Discernment, Equity.
-
-A Future Modern serves artists, engineers, designers, athletes, and knowledge workers through managed services ($BUILD Services), a talent marketplace, and product ventures (XR experiences, AR hardware). It positions itself as the worker-owned alternative to platforms like Upwork and Fiverr — offering ownership, curation, and shared upside instead of transactional gigs.
+**Future Modern** is a **member-owned cooperative network** for creative talent and service clients. We operate on a Venture Labor model: workers earn equity and token rewards ($BUILD) instead of just gig pay. The mission is to capture surplus value and return it to the people who create it.
 
 > 1,000+ member network. Building publicly. Workers built it — workers own it.
+
+## The Model
+
+| Concept | Detail |
+|---|---|
+| **Revenue waterfall** | 85% to direct labor, 12% to active administration, 3% to cooperative treasury |
+| **$BUILD token** | Fixed supply, 95% distributed to members |
+| **Governance** | Democratic — members vote, moderate, and earn equity. Membership is earned, not sold |
+| **Values** | Provenance, Discernment, Equity |
+
+Future Modern serves artists, engineers, designers, athletes, and knowledge workers through managed services ($BUILD Services), a talent marketplace, and product ventures (XR experiences, AR hardware). It positions itself as the worker-owned alternative to platforms like Upwork and Fiverr — offering ownership, curation, and shared upside instead of transactional gigs.
 
 ---
 
 ## Tech Stack
+
+<p align="center">
+  <img src="https://shieldcn.dev/badge/React-19-61dafb.svg?variant=secondary&logo=react" alt="React 19" />
+  <img src="https://shieldcn.dev/badge/TypeScript-3178c6.svg?variant=secondary&logo=typescript" alt="TypeScript" />
+  <img src="https://shieldcn.dev/badge/Vite-5-646cff.svg?variant=secondary&logo=vite" alt="Vite 5" />
+  <img src="https://shieldcn.dev/badge/GSAP-3-88ce02.svg?variant=secondary" alt="GSAP 3" />
+  <img src="https://shieldcn.dev/badge/Express-5-000000.svg?variant=secondary&logo=express" alt="Express 5" />
+  <img src="https://shieldcn.dev/badge/Resend-000000.svg?variant=secondary" alt="Resend" />
+</p>
 
 | Layer | Technology |
 |---|---|
@@ -53,7 +73,7 @@ npm install
 Copy the template and fill in your values:
 
 ```bash
-cp .env.example .env   # or create .env manually — see table below
+cp .env.example .env
 ```
 
 | Variable | Required | Description |
@@ -70,7 +90,7 @@ cp .env.example .env   # or create .env manually — see table below
 
 ### Run (dev)
 
-Starts the Vite dev server **and** the Express API server concurrently:
+Starts the Vite dev server and the Express API server concurrently:
 
 ```bash
 npm run dev
@@ -128,3 +148,9 @@ The project ships a [`nixpacks.toml`](nixpacks.toml) and a [`.dockerignore`](.do
 - Any Docker-based host (`npm run build && npm run start:prod`)
 
 Set all environment variables listed above in your hosting provider's secrets manager before deploying.
+
+---
+
+<p align="center">
+  <sub>Built by workers. Owned by workers.</sub>
+</p>
