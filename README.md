@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/github/stars/yogabayusavira/afuturemodern-landing.svg?variant=secondary&label=Stars" alt="GitHub stars" /></a>
   <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/github/last-commit/yogabayusavira/afuturemodern-landing.svg?variant=secondary&label=Last%20commit" alt="Last commit" /></a>
-  <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/badge/-afuturemodern.com-ec4899.svg?logo=ri:earth-line&label=&variant=secondary" alt="afuturemodern.com" /></a>
+  <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/badge/-afuturemodern.com-ec4899.svg?logo=googlechrome&label=&variant=secondary" alt="afuturemodern.com" /></a>
 </p>
 
 <p align="center">
