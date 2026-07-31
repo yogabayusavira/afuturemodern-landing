@@ -236,7 +236,7 @@ export default function App() {
                 <div style={{ position: 'absolute', top: 0, right: 0, width: '150px', height: '150px', background: 'radial-gradient(circle, rgba(199, 34, 138, 0.15) 0%, transparent 70%)', pointerEvents: 'none' }} />
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--gap-md)' }}>
-                    <h3 style={{ margin: 0 }}>Future Modern</h3>
+                    <h3 style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Future Modern</h3>
                     <span className="pill" style={{ background: 'linear-gradient(90deg, var(--accent), var(--magenta))', color: 'var(--white)', fontWeight: 600 }}>All Four</span>
                   </div>
                   <p style={{ color: 'var(--fg)', fontSize: '15px', fontWeight: 500, marginBottom: 'var(--gap-md)' }}>The whole deal, structurally.</p>
@@ -487,7 +487,7 @@ export default function App() {
               <p className="section-label">The contract</p>
               <h2 style={{ marginBottom: 'var(--gap-md)' }}>Venture Labor.</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-md)', marginBottom: 'var(--gap-lg)' }}>
-                <p className="lead" style={{ maxWidth: '100%' }}>Venture Capital pools money and goes looking for labor to multiply it. Venture Labor is the inversion. People who can do the work pool their skill and time, and the upside on what gets shipped belongs to the people who shipped it.</p>
+                <p className="lead" style={{ maxWidth: '100%' }}>Venture Capital pools money and goes looking for labor to multiply it. Venture Labor is the inversion. Skilled labor pools its time and effort, and the upside on what gets shipped belongs to the people who shipped it.</p>
                 <p className="lead" style={{ maxWidth: '100%', fontSize: '16px' }}>The phrase is honest about where we came from. Patrons used to buy into an artist's work to keep it moving until it sold. The tradition is old, and the controls around it were historically lazy: no point-of-sale discipline, contracts that read like favors, profit conversations that did not happen until the money was already gone. We kept the underlying idea and fixed the controls. We understand that workers are creating the value and deserve the upside of their contributions.</p>
                 <p className="lead" style={{ maxWidth: '100%', color: 'var(--fg)', fontWeight: 500 }}>The cooperative is the structure. The people are the proof.</p>
               </div>
@@ -519,7 +519,7 @@ export default function App() {
                 <div className="vetting-text">
                   <p className="section-label">The vetting bar</p>
                   <h2 style={{ marginBottom: 'var(--gap-md)' }}>Ideological as much as technical.</h2>
-                  <p className="lead" style={{ maxWidth: '100%' }}>The failure of pooled labor is not the people who cannot do the work. It's the people who do and disregard the agreement the moment a check clears. We vet for that first. The craft we can teach. The values we cannot, and we have stopped trying.</p>
+                  <p className="lead" style={{ maxWidth: '100%' }}>The failure of pooled labor is not lack of talent, but talented people who disregard the agreement the moment a check clears. We vet for that first. The craft we can teach. The values we cannot, and we have stopped trying.</p>
                 </div>
                 <div className="vetting-card vetting-card-reveal">
                   <p className="lead">
@@ -655,7 +655,7 @@ export default function App() {
                       { title: "No sponsored listings.", desc: "Curation isn't an auction." },
                       { title: "No boosted profiles.", desc: "Merit isn't a line item." },
                       { title: "No selling user's personal data.", desc: "Trust is not a revenue stream." },
-                      { title: "No cold closing.", desc: "We pitch the work, not the close." },
+                      { title: "No Sales theater.", desc: "Honest pricing, honest tracking, honest scope, every time." },
                       { title: "No exit strategy.", desc: "Ownership is permanent by design." },
                       { title: "No discounts.", desc: "Value is set by the creator, not haggled by the buyer." },
                       { title: "No confusion about compensation.", desc: "The split is published before the work starts." }
