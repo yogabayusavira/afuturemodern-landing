@@ -1,15 +1,20 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/graph.svg?title=Future%20Modern&subtitle=The%20world%27s%20first%20Venture%20Labor%20Cooperative&logo=react&mode=dark&theme=zinc&accent=ec4899&titleColor=ffffff&subtitleColor=a1a1aa" />
-    <img alt="Future Modern" src="https://shieldcn.dev/header/graph.svg?title=Future%20Modern&subtitle=The%20world%27s%20first%20Venture%20Labor%20Cooperative&logo=react&mode=light&theme=zinc&accent=be185d&titleColor=18181b&subtitleColor=52525b" />
-  </picture>
+  <img src="https://afuturemodern.com/images/brand/og-image.png" alt="Future Modern" width="800" />
 </p>
 
 <p align="center">
   <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/github/stars/yogabayusavira/afuturemodern-landing.svg?variant=secondary&label=Stars" alt="GitHub stars" /></a>
   <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/github/last-commit/yogabayusavira/afuturemodern-landing.svg?variant=secondary&label=Last%20commit" alt="Last commit" /></a>
-  <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/badge/website-afuturemodern.com-ec4899.svg?variant=secondary" alt="Website" /></a>
-  <a href="https://github.com/yogabayusavira/afuturemodern-landing"><img src="https://shieldcn.dev/badge/PRs-welcome-brightgreen.svg?variant=secondary" alt="PRs welcome" /></a>
+  <a href="https://afuturemodern.com"><img src="https://shieldcn.dev/badge/-afuturemodern.com-ec4899.svg?logo=ri:earth-line&label=&variant=secondary" alt="afuturemodern.com" /></a>
+</p>
+
+<p align="center">
+  <img src="https://shieldcn.dev/badge/React-19-61dafb.svg?variant=secondary&logo=react" alt="React 19" />
+  <img src="https://shieldcn.dev/badge/TypeScript-3178c6.svg?variant=secondary&logo=typescript" alt="TypeScript" />
+  <img src="https://shieldcn.dev/badge/Vite-5-646cff.svg?variant=secondary&logo=vite" alt="Vite 5" />
+  <img src="https://shieldcn.dev/badge/GSAP-3-88ce02.svg?variant=secondary" alt="GSAP 3" />
+  <img src="https://shieldcn.dev/badge/Express-5-000000.svg?variant=secondary&logo=express" alt="Express 5" />
+  <img src="https://shieldcn.dev/badge/Resend-000000.svg?variant=secondary" alt="Resend" />
 </p>
 
 ---
@@ -32,15 +37,6 @@ Future Modern serves artists, engineers, designers, athletes, and knowledge work
 ---
 
 ## Tech Stack
-
-<p align="center">
-  <img src="https://shieldcn.dev/badge/React-19-61dafb.svg?variant=secondary&logo=react" alt="React 19" />
-  <img src="https://shieldcn.dev/badge/TypeScript-3178c6.svg?variant=secondary&logo=typescript" alt="TypeScript" />
-  <img src="https://shieldcn.dev/badge/Vite-5-646cff.svg?variant=secondary&logo=vite" alt="Vite 5" />
-  <img src="https://shieldcn.dev/badge/GSAP-3-88ce02.svg?variant=secondary" alt="GSAP 3" />
-  <img src="https://shieldcn.dev/badge/Express-5-000000.svg?variant=secondary&logo=express" alt="Express 5" />
-  <img src="https://shieldcn.dev/badge/Resend-000000.svg?variant=secondary" alt="Resend" />
-</p>
 
 | Layer | Technology |
 |---|---|
