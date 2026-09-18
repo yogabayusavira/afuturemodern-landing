@@ -773,31 +773,31 @@ export default function App() {
                       photo="/images/team/big-baby-gandhi.webp"
                       tier="tier-future-modernist"
                       name="Big Baby Gandhi"
-                      role="Musician • Producer • PharmD • Marketing"
+                      role="Musician • Producer • PharmD • Marketer"
                     />
                     <InteractiveStandingCard
                       photo="/images/team/chibu-o.webp"
                       tier="tier-future-modernist"
                       name="Chibu"
-                      role="Data • Economist"
+                      role="Data Analyst • Economist"
                     />
                     <InteractiveStandingCard
                       photo="/images/team/sunny-su.webp"
                       tier="tier-promotion"
                       name="Sunny"
-                      role="Brand • UI/UX • Product Designer"
+                      role="Brand Designer • UI/UX Designer • Product Designer"
                     />
                     <InteractiveStandingCard
                       photo="/images/team/sahtyre.webp"
                       tier="tier-promotion"
                       name="Sahtyre"
-                      role="Musician • VFX • Video Editing • 3D Design"
+                      role="Musician • VFX Artist • Video Editor • 3D Designer"
                     />
                     <InteractiveStandingCard
                       photo="/images/team/bayu.webp"
                       tier="tier-good-standing"
                       name="Bayu"
-                      role="UI/UX • Marketing Funnel • Lead Gen"
+                      role="UI/UX Designer • Growth Marketer • Lead Generation Specialist"
                     />
                   </div>
                 </div>
