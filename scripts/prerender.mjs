@@ -15,7 +15,10 @@ const server = await new Promise((resolve) => {
 
 try {
   const { port } = server.address()
-  const browser = await puppeteer.launch({ headless: true })
+  const browser = await puppeteer.launch({
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  })
   try {
     const page = await browser.newPage()
     await page.goto(`http://127.0.0.1:${port}`, { waitUntil: 'networkidle2' })
