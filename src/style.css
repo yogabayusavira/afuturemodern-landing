@@ -227,13 +227,13 @@ h3 {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--white);
-  border-color: var(--accent);
+  background: linear-gradient(100deg, #E468BC 0%, #5B79F1 100%);
+  color: #000;
+  border-color: transparent;
 }
 
 .btn-primary:hover {
-  background: color-mix(in oklch, var(--accent) 85%, var(--white));
+  filter: brightness(1.08);
 }
 
 .btn-secondary {
