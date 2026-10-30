@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { useProjectFormStore, type UploadedFile } from '../hooks/useProjectFormStore'
-import { getSubmissionId } from '../hooks/submissionId'
+import { clearSubmissionId, getSubmissionId } from '../hooks/submissionId'
 import ScrollCue from './ScrollCue'
 
 const PILLARS = ['STEM', 'Creative Media', 'Professional Services'] as const
@@ -239,7 +239,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
 
     try {
       const formData = new FormData()
-      formData.append('submissionId', getSubmissionId(data))
+      formData.append('submissionId', getSubmissionId('project', data))
       formData.append('path', data.path)
       formData.append('firstName', data.firstName.trim())
       formData.append('lastName', data.lastName.trim())
@@ -292,6 +292,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
 
       const body = await res.json()
       if (body.success) {
+        clearSubmissionId('project')
         setSubmitState('done')
       } else {
         throw new Error('Failed to send request. Please try again.')

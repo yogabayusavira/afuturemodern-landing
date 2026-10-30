@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback } from 'react'
 import { useTalentFormStore, type UploadedFile } from '../hooks/useTalentFormStore'
-import { getSubmissionId } from '../hooks/submissionId'
+import { clearSubmissionId, getSubmissionId } from '../hooks/submissionId'
 import ScrollCue from './ScrollCue'
 
 const PILLARS = ['STEM', 'Creative Media', 'Professional Services'] as const
@@ -82,7 +82,7 @@ export default function TalentModal({ isOpen, onClose }: TalentModalProps) {
 
     try {
       const formData = new FormData()
-      formData.append('submissionId', getSubmissionId(data))
+      formData.append('submissionId', getSubmissionId('talent', data))
       formData.append('firstName', data.firstName.trim())
       formData.append('lastName', data.lastName.trim())
       formData.append('email', data.email.trim())
@@ -109,6 +109,7 @@ export default function TalentModal({ isOpen, onClose }: TalentModalProps) {
 
       const body = await res.json()
       if (body.success) {
+        clearSubmissionId('talent')
         setSubmitState('done')
       } else {
         throw new Error('Failed to send application. Please try again.')

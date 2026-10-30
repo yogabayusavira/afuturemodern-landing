@@ -5,18 +5,25 @@ import cors from 'cors'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { Resend } from 'resend'
+import { createHmac } from 'crypto'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 const app = express()
 const PORT = process.env.PORT || 3001
+// Configure only when the immediately upstream proxy overwrites forwarded IPs.
+if (process.env.TRUST_PROXY_HOPS === '1') app.set('trust proxy', 1)
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character])
+}
+
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 12 * 1024 * 1024 },
+  limits: { fileSize: 12 * 1024 * 1024, files: 5, fields: 40, fieldSize: 4000, parts: 45 },
   fileFilter: (_req, file, cb) => {
     if (file.mimetype !== 'application/pdf') {
       cb(new Error('Only PDF files are allowed'))
@@ -42,9 +49,25 @@ async function deliverToBuildStore(type, fields, files) {
     }
   }
   for (const file of files) form.append('files', new Blob([file.buffer], { type: file.mimetype }), file.originalname)
-  const response = await fetch(target, { method: 'POST', headers: { Authorization: `Bearer ${secret}` }, body: form, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(target, { method: 'POST', headers: { Authorization: `Bearer ${secret}` }, body: form, redirect: 'error', signal: AbortSignal.timeout(30000) })
   if (!response.ok) throw new Error('Submission service unavailable')
   return response.json()
+}
+
+async function limitSubmission(req, res, next) {
+  const target = process.env.BUILD_STORE_SUBMISSION_URL
+  const secret = process.env.BUILD_STORE_SUBMISSION_SECRET
+  if (!target || !secret || !target.startsWith('https://')) return res.status(503).json({ error: 'Submission service unavailable. Please try again.' })
+  try {
+    const key = createHmac('sha256', secret).update(req.ip || 'unknown').digest('hex')
+    const url = `${target.replace(/\/$/, '')}/rate-limit`
+    const response = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${secret}`, 'X-Visitor-Key': key }, redirect: 'error', signal: AbortSignal.timeout(10000) })
+    if (response.status === 429) return res.status(429).json({ error: 'Too many attempts. Please try again later.' })
+    if (!response.ok) return res.status(503).json({ error: 'Submission service unavailable. Please try again.' })
+    next()
+  } catch {
+    return res.status(503).json({ error: 'Submission service unavailable. Please try again.' })
+  }
 }
 
 app.use((req, res, next) => {
@@ -62,7 +85,7 @@ app.use((req, res, next) => {
 })
 
 
-app.post('/api/talent-applications', upload.array('files', 5), async (req, res) => {
+app.post('/api/talent-applications', limitSubmission, upload.array('files', 5), async (req, res) => {
   try {
     const {
       firstName, lastName, email, company, pillars, hasReferral,
@@ -108,13 +131,13 @@ app.post('/api/talent-applications', upload.array('files', 5), async (req, res) 
         ].map(([label, value]) => `
           <tr style="border-bottom:1px solid #ddd">
             <td style="padding:8px 12px;font-weight:600;vertical-align:top;white-space:nowrap">${label}</td>
-            <td style="padding:8px 12px">${value}</td>
+            <td style="padding:8px 12px">${escapeHtml(value)}</td>
           </tr>
         `).join('')}
       </table>
       ${files.length ? `
         <h3>Attached PDFs (${files.length})</h3>
-        <ul>${files.map(f => `<li>${f.originalname} (${(f.size / 1024 / 1024).toFixed(2)} MB)</li>`).join('')}</ul>
+        <ul>${files.map(f => `<li>${escapeHtml(f.originalname)} (${(f.size / 1024 / 1024).toFixed(2)} MB)</li>`).join('')}</ul>
       ` : ''}
     `
 
@@ -134,13 +157,14 @@ app.post('/api/talent-applications', upload.array('files', 5), async (req, res) 
 
     res.json({ success: true, id: data?.id })
   } catch (err) {
-    console.error('Server error:', err)
-    res.status(500).json({ error: err.message || 'Failed to send application. Please try again.' })
+    console.error('Talent submission failed:', err instanceof Error ? err.name : 'unknown')
+    res.status(503).json({ error: 'Failed to send application. Please try again.' })
   }
 })
 
 app.post(
   '/api/project-submissions',
+  limitSubmission,
   (req, _res, next) => {
     console.log('[project-submissions] route reached')
     next()
@@ -234,13 +258,13 @@ app.post(
         ${tableRows.map(([label, value]) => `
           <tr style="border-bottom:1px solid #ddd">
             <td style="padding:8px 12px;font-weight:600;vertical-align:top;white-space:nowrap">${label}</td>
-            <td style="padding:8px 12px">${value}</td>
+            <td style="padding:8px 12px">${escapeHtml(value)}</td>
           </tr>
         `).join('')}
       </table>
       ${files.length ? `
         <h3>Attached PDFs (${files.length})</h3>
-        <ul>${files.map(f => `<li>${f.originalname} (${(f.size / 1024 / 1024).toFixed(2)} MB)</li>`).join('')}</ul>
+        <ul>${files.map(f => `<li>${escapeHtml(f.originalname)} (${(f.size / 1024 / 1024).toFixed(2)} MB)</li>`).join('')}</ul>
       ` : ''}
     `
 
@@ -260,8 +284,8 @@ app.post(
 
     res.json({ success: true, id: resData?.id })
   } catch (err) {
-    console.error('Server error:', err)
-    res.status(500).json({ error: err.message || 'Failed to send request. Please try again.' })
+    console.error('Project submission failed:', err instanceof Error ? err.name : 'unknown')
+    res.status(503).json({ error: 'Failed to send request. Please try again.' })
   }
 })
 
