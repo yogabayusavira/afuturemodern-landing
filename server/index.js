@@ -29,6 +29,24 @@ const upload = multer({
 app.use(cors())
 app.use(express.json())
 
+async function deliverToBuildStore(type, fields, files) {
+  const target = process.env.BUILD_STORE_SUBMISSION_URL
+  const secret = process.env.BUILD_STORE_SUBMISSION_SECRET
+  if (!target || !secret || !target.startsWith('https://')) throw new Error('Submission service unavailable')
+  const form = new FormData()
+  form.append('submissionType', type)
+  for (const [key, value] of Object.entries(fields)) {
+    if (key === 'honeypot') continue
+    for (const item of Array.isArray(value) ? value : [value]) {
+      if (typeof item === 'string') form.append(key, item)
+    }
+  }
+  for (const file of files) form.append('files', new Blob([file.buffer], { type: file.mimetype }), file.originalname)
+  const response = await fetch(target, { method: 'POST', headers: { Authorization: `Bearer ${secret}` }, body: form, signal: AbortSignal.timeout(30000) })
+  if (!response.ok) throw new Error('Submission service unavailable')
+  return response.json()
+}
+
 app.use((req, res, next) => {
   const startedAt = Date.now()
 
@@ -57,6 +75,11 @@ app.post('/api/talent-applications', upload.array('files', 5), async (req, res) 
     }
 
     const files = req.files || []
+    if (files.reduce((sum, file) => sum + file.size, 0) > 25 * 1024 * 1024) {
+      return res.status(400).json({ error: 'Combined size exceeds 25 MB.' })
+    }
+    const delivery = await deliverToBuildStore('talent', req.body, files)
+    if (delivery.duplicate) return res.json({ success: true, id: delivery.id })
     const submittedAt = new Date().toISOString()
 
     const pillarsArr = Array.isArray(pillars) ? pillars : (pillars ? [pillars] : [])
@@ -102,11 +125,11 @@ app.post('/api/talent-applications', upload.array('files', 5), async (req, res) 
       subject: `New Talent Application — ${firstName} ${lastName}`,
       html,
       attachments: attachments.length > 0 ? attachments : undefined,
-    })
+    }).catch((error) => ({ data: null, error }))
 
     if (error) {
       console.error('Resend error:', error)
-      return res.status(500).json({ error: 'Failed to send application. Please try again.' })
+      return res.json({ success: true, id: delivery.id })
     }
 
     res.json({ success: true, id: data?.id })
@@ -149,6 +172,8 @@ app.post(
     }
 
     const submittedAt = new Date().toISOString()
+    const delivery = await deliverToBuildStore('project', req.body, files)
+    if (delivery.duplicate) return res.json({ success: true, id: delivery.id })
     const attachments = files.map((f) => ({
       filename: f.originalname,
       content: f.buffer,
@@ -226,11 +251,11 @@ app.post(
       subject,
       html,
       attachments: attachments.length > 0 ? attachments : undefined,
-    })
+    }).catch((error) => ({ data: null, error }))
 
     if (error) {
       console.error('Resend error:', error)
-      return res.status(500).json({ error: 'Failed to send request. Please try again.' })
+      return res.json({ success: true, id: delivery.id })
     }
 
     res.json({ success: true, id: resData?.id })

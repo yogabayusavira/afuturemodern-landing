@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { useProjectFormStore, type UploadedFile } from '../hooks/useProjectFormStore'
+import { getSubmissionId } from '../hooks/submissionId'
 import ScrollCue from './ScrollCue'
 
 const PILLARS = ['STEM', 'Creative Media', 'Professional Services'] as const
@@ -238,6 +239,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
 
     try {
       const formData = new FormData()
+      formData.append('submissionId', getSubmissionId(data))
       formData.append('path', data.path)
       formData.append('firstName', data.firstName.trim())
       formData.append('lastName', data.lastName.trim())
