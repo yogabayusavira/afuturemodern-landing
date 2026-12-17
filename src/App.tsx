@@ -191,7 +191,7 @@ export default function App() {
         </section>
 
         {/* ── Why we built this ── */}
-        <section className="section" data-od-id="why-we-built-this" style={{ borderTop: '1px solid var(--border)', position: 'relative' }}>
+        <section className="section" data-od-id="why-we-built-this" style={{ position: 'relative' }}>
           <div className="container">
             <p className="section-label">Background</p>
             <div style={{ marginBottom: 'var(--gap-xl)', maxWidth: '72ch' }}>
