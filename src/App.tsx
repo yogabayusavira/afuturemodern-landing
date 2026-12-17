@@ -152,18 +152,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Season 1 — the current Future Modern release */}
-        <section className="season-entry" aria-labelledby="season-one-title">
-          <div className="container season-entry-inner">
-            <div>
-              <p className="season-entry-label">Season 1</p>
-              <h2 id="season-one-title">$BUILD.Store</h2>
-              <p>Where Future Modern organizes, staffs, and delivers work.</p>
-            </div>
-            <a className="season-entry-link" href="https://build.afuturemodern.com/">Explore $BUILD.Store <span aria-hidden="true">→</span></a>
-          </div>
-        </section>
-
         {/* ── About ── */}
         <section className="section" data-od-id="about" id="about">
           <div className="container">
@@ -187,6 +175,18 @@ export default function App() {
                 <p style={{ color: 'var(--muted)', fontSize: '15px' }}>Through invitation, application, or contribution — never a transaction.</p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Season 1 — the current Future Modern release */}
+        <section className="season-entry" aria-labelledby="season-one-title">
+          <div className="container season-entry-inner">
+            <div>
+              <p className="season-entry-label">Season 1</p>
+              <h2 id="season-one-title">$BUILD.Store</h2>
+              <p>Where Future Modern organizes, staffs, and delivers work.</p>
+            </div>
+            <a className="season-entry-link" href="https://build.afuturemodern.com/">Explore $BUILD.Store <span aria-hidden="true">→</span></a>
           </div>
         </section>
 
