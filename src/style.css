@@ -3008,3 +3008,13 @@ h3 {
     opacity: 0.0;
   }
 }
+
+/* Season 1: the current Future Modern release. */
+.season-entry { background: var(--bg); }
+.season-entry-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 3rem; border-bottom: 1px solid rgba(255,255,255,.15); }
+.season-entry-label { color: var(--magenta); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .6rem; }
+.season-entry h2 { margin: 0 0 .5rem; }
+.season-entry p:not(.season-entry-label) { color: var(--muted); margin: 0; }
+.season-entry-link { color: var(--fg); font-weight: 600; text-decoration: underline; text-underline-offset: .3em; white-space: nowrap; }
+.season-entry-link:hover { color: var(--magenta); }
+@media (max-width: 640px) { .season-entry-inner { align-items: flex-start; flex-direction: column; gap: 1.25rem; } }
