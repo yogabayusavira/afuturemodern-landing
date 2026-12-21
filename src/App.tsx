@@ -8,10 +8,53 @@ import { AFFILIATIONS, logoSize } from './data/contributorAffiliations'
 
 const BUILD_STORE_URL = 'https://build.afuturemodern.com/'
 
+type StoreDecoration = 'christmas' | 'new-year' | null
+
+function SeasonStoreLink({ decoration }: { decoration: StoreDecoration }) {
+  return (
+    <a className="btn btn-secondary nav-store" href={BUILD_STORE_URL}>
+      <span>$BUILD.Store</span>
+      <span className="nav-store-corner">
+        <span className="nav-store-season">Season 1</span>
+      </span>
+      {decoration && <span className={`nav-store-decoration nav-store-decoration--${decoration}`} aria-hidden="true" />}
+    </a>
+  )
+}
+
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [talentModalOpen, setTalentModalOpen] = useState(false)
   const [projectModalOpen, setProjectModalOpen] = useState(false)
+  const [storeDecoration, setStoreDecoration] = useState<StoreDecoration>(null)
+
+  useEffect(() => {
+    let timer: number
+
+    function updateStoreDecoration() {
+      window.clearTimeout(timer)
+      const now = new Date()
+      const day = now.getDate()
+      const month = now.getMonth()
+      if (month === 11 && day < 30) {
+        setStoreDecoration('christmas')
+      } else if ((month === 11 && day >= 30) || (month === 0 && day <= 3)) {
+        setStoreDecoration('new-year')
+      } else {
+        setStoreDecoration(null)
+      }
+
+      const midnight = new Date(now.getFullYear(), now.getMonth(), day + 1)
+      timer = window.setTimeout(updateStoreDecoration, midnight.getTime() - now.getTime())
+    }
+
+    updateStoreDecoration()
+    document.addEventListener('visibilitychange', updateStoreDecoration)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', updateStoreDecoration)
+    }
+  }, [])
 
   // Wave lines connecting People section → three Pillar cards
   const waveWrapperRef = useRef<HTMLDivElement>(null)
@@ -86,9 +129,10 @@ export default function App() {
             <a href="#manifesto">Philosophy</a>
             <a href="#portfolio">Portfolio</a>
           </nav>
-          <div className="nav-actions" style={{ gap: 'var(--gap-md)', paddingRight: '4px' }}>
+          <div className="nav-actions">
             <button className="btn btn-join" onClick={() => setTalentModalOpen(true)}>Join the cooperative</button>
             <button className="btn btn-primary" onClick={() => setProjectModalOpen(true)}>Start a project</button>
+            <SeasonStoreLink decoration={storeDecoration} />
           </div>
           <button className="nav-toggle" aria-label="Menu" onClick={() => setMobileOpen(true)}>☰</button>
         </div>
@@ -115,6 +159,7 @@ export default function App() {
         <div style={{ marginTop: 'var(--gap-md)', display: 'flex', flexDirection: 'column', gap: 'var(--gap-sm)' }}>
           <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={() => { setMobileOpen(false); setProjectModalOpen(true) }}>Start a project</button>
           <button className="btn btn-join" style={{ width: '100%', justifyContent: 'center' }} onClick={() => { setMobileOpen(false); setTalentModalOpen(true) }}>Join the cooperative</button>
+          <SeasonStoreLink decoration={storeDecoration} />
         </div>
       </div>
 
@@ -128,7 +173,7 @@ export default function App() {
           <div className="hero-overlay" />
           <section className="section hero" data-od-id="hero">
             <div className="container hero-center">
-              <p className="eyebrow" style={{ color: 'var(--green)' }}>Future Modern cooperative</p>
+              <p className="eyebrow" style={{ color: 'var(--green)' }}>Future Modern</p>
               <div className="hero-heading-wrap">
                 <h1><span ref={dollarRef} className="hero-dollar" aria-hidden="true">$</span>BUILD<br />A TEAM</h1>
               </div>

@@ -23,6 +23,7 @@ try {
     const page = await browser.newPage()
     await page.goto(`http://127.0.0.1:${port}`, { waitUntil: 'networkidle2' })
     await page.waitForSelector('main h1')
+    await page.$$eval('.nav-store-decoration', (decorations) => decorations.forEach((decoration) => decoration.remove()))
     const html = (await page.content()).replace(/[ \t]+(?=\r?\n)/g, '')
     if (!html.includes('Giver Marketing')) throw new Error('Prerendered portfolio content is missing')
     await writeFile(path.join(distPath, 'index.html'), `<!doctype html>\n${html}`)
