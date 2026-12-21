@@ -4,6 +4,9 @@ import TalentModal from './components/TalentModal'
 import ProjectModal from './components/ProjectModal'
 import ExperimentShowcase from './components/ExperimentShowcase'
 import { experimentItems } from './data/portfolio'
+import { AFFILIATIONS, logoSize } from './data/contributorAffiliations'
+
+const BUILD_STORE_URL = 'https://build.afuturemodern.com/'
 
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -70,13 +73,13 @@ export default function App() {
       {/* ── Top Navigation ── */}
       <header className="topnav" data-od-id="topnav">
         <div className="container topnav-inner">
-          <div className="logo">
+          <a className="logo" href={BUILD_STORE_URL} aria-label="Future Modern: visit $BUILD.Store">
             <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '32px', width: 'auto' }} />
             <div className="logo-text">
               <span className="logo-title">$BUILD<span>.</span>Store</span>
               <span className="logo-sub">FUTURE MODERN</span>
             </div>
-          </div>
+          </a>
           <nav>
             <a href="#about">About</a>
             <a href="#how-it-works">How We Work</a>
@@ -94,13 +97,13 @@ export default function App() {
       {/* ── Mobile Overlay ── */}
       <div className={`mobile-overlay${mobileOpen ? ' open' : ''}`} id="mobileOverlay">
         <div className="mobile-overlay-header">
-          <div className="logo">
+          <a className="logo" href={BUILD_STORE_URL} aria-label="Future Modern: visit $BUILD.Store">
             <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '26px', width: 'auto' }} />
             <div className="logo-text">
               <span className="logo-title">$BUILD<span>.</span>Store</span>
               <span className="logo-sub">FUTURE MODERN</span>
             </div>
-          </div>
+          </a>
           <button className="close-btn" onClick={() => setMobileOpen(false)}>✕</button>
         </div>
         <nav style={{ marginBottom: 'var(--gap-lg)' }}>
@@ -136,19 +139,26 @@ export default function App() {
               <button className="btn btn-join" onClick={() => setTalentModalOpen(true)}>Join the cooperative</button>
             </div>
             <p className="hero-text-link"><a href="#" onClick={(e) => { e.preventDefault(); (window as any).Calendly?.initPopupWidget({ url: 'https://calendly.com/properpreparationism' }) }}>Prefer to talk first? Schedule a call →</a></p>
-            <div className="cred-strip">
-              <p>Contributors have shipped work at</p>
-              <div className="cred-logos">
-                <svg viewBox="0 0 115 24" fill="none"><rect x="0" y="0" width="10" height="10" fill="currentColor" opacity="0.9" /><rect x="12" y="0" width="10" height="10" fill="currentColor" opacity="0.7" /><rect x="0" y="12" width="10" height="10" fill="currentColor" opacity="0.5" /><rect x="12" y="12" width="10" height="10" fill="currentColor" opacity="0.6" /><text x="30" y="16" fontSize="15" fontWeight="600" fill="currentColor" fontFamily="system-ui,sans-serif">Microsoft</text></svg>
-                <svg viewBox="0 0 88 24" fill="none"><text x="0" y="17" fontSize="17" fontWeight="700" fill="currentColor" fontFamily="system-ui,sans-serif">amazon</text><path d="M4 20 Q28 26 72 20" stroke="currentColor" strokeWidth="1.8" fill="none" /></svg>
-                <svg viewBox="0 0 90 24" fill="none"><text x="0" y="17" fontSize="16" fontWeight="600" fill="currentColor" fontFamily="system-ui,sans-serif" letterSpacing="2">CALTECH</text></svg>
-                <svg viewBox="0 0 105 24" fill="none"><text x="0" y="18" fontSize="20" fontWeight="800" fill="currentColor" fontFamily="Georgia,serif" fontStyle="italic">Cal</text><text x="38" y="17" fontSize="11" fill="currentColor" opacity="0.7" fontFamily="system-ui,sans-serif" letterSpacing="1">BERKELEY</text></svg>
-                <svg viewBox="0 0 148 24" fill="none"><circle cx="10" cy="14" r="8" stroke="currentColor" strokeWidth="1.5" opacity="0.6" /><circle cx="10" cy="14" r="4" stroke="currentColor" strokeWidth="1" opacity="0.4" /><text x="24" y="17" fontSize="14" fontWeight="500" fill="currentColor" fontFamily="system-ui,sans-serif" letterSpacing="2">SMITHSONIAN</text></svg>
-                <svg viewBox="0 0 130 24" fill="none"><rect x="0" y="7" width="2" height="10" rx="1" fill="currentColor" opacity="0.6" /><circle cx="13" cy="14" r="8" stroke="currentColor" strokeWidth="1.2" opacity="0.5" /><circle cx="13" cy="14" r="3" fill="currentColor" opacity="0.3" /><text x="28" y="17" fontSize="14" fontWeight="600" fill="currentColor" fontFamily="Georgia,serif">Columbia</text><text x="82" y="17" fontSize="10" fill="currentColor" opacity="0.6" fontFamily="system-ui,sans-serif">RECORDS</text></svg>
-                <svg viewBox="0 0 80 24" fill="none"><text x="0" y="17" fontSize="17" fontWeight="600" fill="currentColor" fontFamily="system-ui,sans-serif">WebMD</text></svg>
-                <svg viewBox="0 0 96 24" fill="none"><text x="0" y="17" fontSize="17" fontWeight="700" fill="currentColor" fontFamily="system-ui,sans-serif" letterSpacing="3">COMPLEX</text></svg>
-              </div>
-            </div>
+          </div>
+          <div className="container cred-strip">
+            <p>Contributors have shipped work at</p>
+            <ul className="cred-logos" role="list">
+              {AFFILIATIONS.map(({ name, logo, aspect, nudgeY }) => {
+                const { width, height } = logoSize(aspect)
+                return (
+                  <li key={name}>
+                    <img
+                      src={`/images/affiliations/${logo}.svg`}
+                      alt={name}
+                      width={width}
+                      height={height}
+                      style={{ transform: nudgeY ? `translateY(${(nudgeY * height).toFixed(1)}px)` : undefined }}
+                    />
+                  </li>
+                )
+              })}
+            </ul>
+            <p className="cred-disclaimer">Contributor affiliations are listed for context only and do not imply endorsement of Future Modern or $BUILD.Store.</p>
           </div>
         </section>
 
@@ -183,10 +193,10 @@ export default function App() {
           <div className="container season-entry-inner">
             <div>
               <p className="season-entry-label">Season 1</p>
-              <h2 id="season-one-title">$BUILD.Store</h2>
+              <h2 id="season-one-title"><a href={BUILD_STORE_URL}>$BUILD.Store</a></h2>
               <p>Where Future Modern organizes, staffs, and delivers work.</p>
             </div>
-            <a className="season-entry-link" href="https://build.afuturemodern.com/">Explore $BUILD.Store <span aria-hidden="true">→</span></a>
+            <a className="season-entry-link" href={BUILD_STORE_URL}>Explore $BUILD.Store <span aria-hidden="true">→</span></a>
           </div>
         </section>
 
