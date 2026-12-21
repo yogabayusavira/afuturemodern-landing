@@ -635,6 +635,13 @@ h3 {
   margin-inline: auto;
 }
 
+@media (width > 640px) {
+  .hero-center {
+    /* Offset the extra hero height the desktop logo rows need on shorter displays. */
+    inset-block-start: max(-10rem, calc(-5.5svh - max(0px, (59rem - 100svh) / 2)));
+  }
+}
+
 .hero-heading-wrap {
   position: relative;
   margin-bottom: var(--gap-md);
@@ -690,12 +697,12 @@ h3 {
   min-height: 44px;
   padding-inline: 18px;
   background: var(--bg);
-  border-color: color-mix(in srgb, var(--green) 75%, var(--fg));
+  border-color: color-mix(in srgb, var(--accent) 75%, var(--fg));
   white-space: nowrap;
 }
 
 .hero-store-link:hover {
-  border-color: color-mix(in srgb, var(--green) 60%, var(--fg));
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--fg));
 }
 
 .hero-store-link:focus-visible {
