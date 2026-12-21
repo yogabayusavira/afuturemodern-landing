@@ -441,7 +441,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   padding-block: 12px;
-  gap: var(--gap-md);
+  gap: 20px;
 }
 
 .logo {
@@ -492,11 +492,8 @@ h3 {
 }
 
 .topnav nav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
-  gap: var(--gap-lg);
+  gap: clamp(16px, 1.7vw, 24px);
   align-items: center;
 }
 
@@ -525,16 +522,110 @@ h3 {
   padding: 9px 18px;
 }
 
-@media (max-width: 960px) {
-  .topnav nav {
-    display: none;
-  }
-  .topnav .nav-actions {
-    display: none;
-  }
-  .nav-toggle {
-    display: block;
-  }
+.nav-store {
+  position: relative;
+  justify-content: center;
+  background: var(--bg);
+  border-color: color-mix(in srgb, var(--accent) 75%, var(--fg));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.topnav .nav-actions .nav-store {
+  padding-inline: 15px;
+}
+
+.nav-store:hover {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--fg));
+}
+
+.nav-store:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.nav-store-corner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.nav-store-season {
+  position: absolute;
+  inset-block-start: 3.5px;
+  inset-inline-end: -23px;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 10px;
+  transform: rotate(29deg);
+  background: var(--accent);
+  color: var(--white);
+  font: 600 7px/1 var(--font-mono);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.nav-store-decoration {
+  position: absolute;
+  inset-block-start: -11px;
+  inset-inline-end: -9px;
+  width: 25px;
+  height: 16px;
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+.nav-store-decoration--christmas {
+  background: radial-gradient(circle 3px at 88% 56%, #fff 95%, transparent);
+}
+
+.nav-store-decoration::before,
+.nav-store-decoration::after {
+  content: '';
+  position: absolute;
+}
+
+.nav-store-decoration--christmas::before {
+  inset: 0;
+  background: #d7344c;
+  clip-path: polygon(8% 89%, 37% 8%, 56% 13%, 88% 49%, 82% 64%, 58% 43%, 72% 89%);
+}
+
+.nav-store-decoration--christmas::after {
+  inset: auto 27% 0 4%;
+  height: 30%;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.nav-store-decoration--new-year {
+  inset-block-start: -5px;
+  inset-inline-end: -10px;
+  width: 26px;
+  height: 12px;
+  transform: rotate(12deg);
+  background: linear-gradient(#efcb70, #efcb70) center 54% / 7px 1px no-repeat;
+}
+
+.nav-store-decoration--new-year::before,
+.nav-store-decoration--new-year::after {
+  inset-block-start: 0;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 50% 55%, var(--bg) 0 2.3px, #efcb70 2.6px);
+  clip-path: polygon(50% 0, 65% 31%, 100% 38%, 76% 64%, 82% 100%, 50% 83%, 18% 100%, 24% 64%, 0 38%, 35% 31%);
+}
+
+.nav-store-decoration--new-year::before {
+  inset-inline-start: 0;
+}
+
+.nav-store-decoration--new-year::after {
+  inset-inline-end: 0;
 }
 
 .nav-toggle {
@@ -546,6 +637,17 @@ h3 {
   color: var(--fg);
   font-size: 18px;
   line-height: 1;
+}
+
+@media (max-width: 1100px) {
+  .topnav nav,
+  .topnav .nav-actions {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
 }
 
 .mobile-overlay {
@@ -2174,14 +2276,6 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .topnav .nav-actions {
-    display: none;
-  }
-
-  .nav-toggle {
-    display: block;
-  }
-
   .vetting-text {
     max-width: 100%;
   }
@@ -2321,7 +2415,7 @@ h3 {
   }
 }
 
-@media (min-width: 921px) {
+@media (width > 1100px) {
   .mobile-overlay {
     display: none !important;
   }
