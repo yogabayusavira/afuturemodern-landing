@@ -679,13 +679,13 @@ h3 {
   justify-content: center;
   min-height: 44px;
   padding-inline: 18px;
-  background: var(--surface);
-  border-color: color-mix(in srgb, var(--fg) 48%, var(--surface));
+  background: color-mix(in srgb, var(--green) 27%, var(--bg));
+  border-color: color-mix(in srgb, var(--green) 75%, var(--fg));
   white-space: nowrap;
 }
 
 .hero-store-link:hover {
-  background: color-mix(in srgb, var(--surface) 85%, var(--fg));
+  background: color-mix(in srgb, var(--green) 43%, var(--bg));
 }
 
 .hero-store-link:focus-visible {
