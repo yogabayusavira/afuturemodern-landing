@@ -621,7 +621,7 @@ h3 {
 
 .hero-center {
   text-align: center;
-  max-width: 62ch;
+  max-width: 42rem;
   margin-inline: auto;
 }
 
@@ -670,7 +670,27 @@ h3 {
 }
 
 .hero-center .hero-cta {
+  align-items: center;
   justify-content: center;
+  column-gap: clamp(12px, calc(4vw - 16px), 20px);
+}
+
+.hero-store-link {
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--fg) 48%, var(--surface));
+  white-space: nowrap;
+}
+
+.hero-store-link:hover {
+  background: color-mix(in srgb, var(--surface) 85%, var(--fg));
+}
+
+.hero-store-link:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
 }
 
 .hero-split {
@@ -2159,6 +2179,14 @@ h3 {
   .hero-cta .btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .hero-center .hero-cta {
+    row-gap: 12px;
+  }
+
+  .hero-center .hero-text-link {
+    margin-top: 12px;
   }
 
   .rare-block {

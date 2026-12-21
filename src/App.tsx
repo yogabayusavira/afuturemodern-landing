@@ -137,6 +137,7 @@ export default function App() {
             <div className="hero-cta">
               <button className="btn btn-primary" onClick={() => setProjectModalOpen(true)}>Start a project</button>
               <button className="btn btn-join" onClick={() => setTalentModalOpen(true)}>Join the cooperative</button>
+              <a className="btn btn-secondary hero-store-link" href={BUILD_STORE_URL}>Visit $BUILD.Store <span aria-hidden="true">→</span></a>
             </div>
             <p className="hero-text-link"><a href="#" onClick={(e) => { e.preventDefault(); (window as any).Calendly?.initPopupWidget({ url: 'https://calendly.com/properpreparationism' }) }}>Prefer to talk first? Schedule a call →</a></p>
           </div>
