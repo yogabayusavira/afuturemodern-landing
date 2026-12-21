@@ -590,10 +590,15 @@ h3 {
 }
 
 /* ── Hero ────────────────────────────────────────────── */
-.hero {
+.hero-stage {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(80px, 12vw, 160px);
+  min-height: calc(100svh - 4rem);
+  padding-bottom: clamp(64px, 8vw, 120px);
+}
+
+.hero {
+  padding-block: clamp(56px, 7.5vw, 108px) 0;
 }
 
 .hero-video-bg {
@@ -614,7 +619,8 @@ h3 {
     radial-gradient(ellipse at 50% 40%, rgba(13, 13, 13, 0.2) 0%, rgba(13, 13, 13, 0.55) 60%, transparent 80%);
 }
 
-.hero>.container {
+.hero > .container,
+.hero-stage > .cred-strip {
   position: relative;
   z-index: 2;
 }
@@ -659,7 +665,7 @@ h3 {
 }
 
 .hero .lead {
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   color: color-mix(in oklch, var(--fg) 88%, var(--white));
 }
 
@@ -701,7 +707,7 @@ h3 {
 }
 
 .hero-text-link {
-  margin-top: 28px;
+  margin-top: 16px;
   font-size: 14px;
 }
 
@@ -718,23 +724,8 @@ h3 {
 
 /* ── Credibility strip ───────────────────────────────── */
 .cred-strip {
-  padding-block: 16px;
-  border-top: none;
-  margin-top: 24px;
-  position: relative;
-}
-
-.cred-strip::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 50%, color-mix(in oklch, var(--surface) 35%, transparent) 0%, transparent 70%);
-  pointer-events: none;
-  border-radius: var(--radius-lg);
-}
-
-.cred-strip>* {
-  position: relative;
+  margin-top: 64px;
+  padding-bottom: 16px;
 }
 
 .cred-strip > p {
@@ -778,13 +769,6 @@ h3 {
 
 @media (min-width: 640px) {
   .cred-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1280px) {
-  .cred-logos {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    max-width: none;
-  }
 }
 
 /* ── Principle cards ─────────────────────────────────── */
@@ -2174,6 +2158,33 @@ h3 {
 
   .hero-cta {
     flex-direction: column;
+  }
+
+  .hero-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .hero-video-bg,
+  .hero-overlay {
+    grid-area: 1 / 1 / 2 / 2;
+  }
+
+  .hero {
+    min-height: calc(100svh - 4rem);
+    padding-block: 48px 56px;
+  }
+
+  .hero .lead {
+    margin-bottom: 20px;
+  }
+
+  .cred-strip {
+    width: 100%;
+    margin-top: 0;
+    padding-block: 36px 16px;
   }
 
   .hero-cta .btn {

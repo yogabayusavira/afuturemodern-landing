@@ -121,28 +121,31 @@ export default function App() {
       <main id="content">
 
         {/* ── Hero ── */}
-        <section className="section hero" data-od-id="hero">
+        <div className="hero-stage">
           <video className="hero-video-bg" autoPlay muted loop playsInline preload="metadata" poster="/images/pillars/hero-thumbnail.webp">
             <source src="/mr2tkz2i-0702.mp4" type="video/mp4" />
           </video>
           <div className="hero-overlay" />
-          <div className="container hero-center">
-            <p className="eyebrow" style={{ color: 'var(--green)' }}>Future Modern cooperative</p>
-            <div className="hero-heading-wrap">
-              <h1><span ref={dollarRef} className="hero-dollar" aria-hidden="true">$</span>BUILD<br />A TEAM</h1>
+          <section className="section hero" data-od-id="hero">
+            <div className="container hero-center">
+              <p className="eyebrow" style={{ color: 'var(--green)' }}>Future Modern cooperative</p>
+              <div className="hero-heading-wrap">
+                <h1><span ref={dollarRef} className="hero-dollar" aria-hidden="true">$</span>BUILD<br />A TEAM</h1>
+              </div>
+              <p className="lead" style={{ marginInline: 'auto', maxWidth: '62ch' }}>
+                Build a handpicked team from our network of experienced STEM, Creative Media, and Professional Services providers.
+              </p>
+              <div className="hero-cta">
+                <button className="btn btn-primary" onClick={() => setProjectModalOpen(true)}>Start a project</button>
+                <button className="btn btn-join" onClick={() => setTalentModalOpen(true)}>Join the cooperative</button>
+                <a className="btn btn-secondary hero-store-link" href={BUILD_STORE_URL}>Visit $BUILD.Store <span aria-hidden="true">→</span></a>
+              </div>
+              <p className="hero-text-link"><a href="#" onClick={(e) => { e.preventDefault(); (window as any).Calendly?.initPopupWidget({ url: 'https://calendly.com/properpreparationism' }) }}>Prefer to talk first? Schedule a call →</a></p>
             </div>
-            <p className="lead" style={{ marginInline: 'auto', maxWidth: '62ch' }}>
-              Build a handpicked team from our network of experienced STEM, Creative Media, and Professional Services providers.
-            </p>
-            <div className="hero-cta">
-              <button className="btn btn-primary" onClick={() => setProjectModalOpen(true)}>Start a project</button>
-              <button className="btn btn-join" onClick={() => setTalentModalOpen(true)}>Join the cooperative</button>
-              <a className="btn btn-secondary hero-store-link" href={BUILD_STORE_URL}>Visit $BUILD.Store <span aria-hidden="true">→</span></a>
-            </div>
-            <p className="hero-text-link"><a href="#" onClick={(e) => { e.preventDefault(); (window as any).Calendly?.initPopupWidget({ url: 'https://calendly.com/properpreparationism' }) }}>Prefer to talk first? Schedule a call →</a></p>
-          </div>
-          <div className="container cred-strip">
-            <p>Contributors have shipped work at</p>
+          </section>
+
+          <section className="container cred-strip" aria-labelledby="contributor-affiliations-title">
+            <p id="contributor-affiliations-title">Contributors have shipped work at</p>
             <ul className="cred-logos" role="list">
               {AFFILIATIONS.map(({ name, logo, aspect, nudgeY }) => {
                 const { width, height } = logoSize(aspect)
@@ -160,8 +163,8 @@ export default function App() {
               })}
             </ul>
             <p className="cred-disclaimer">Contributor affiliations are listed for context only and do not imply endorsement of Future Modern or $BUILD.Store.</p>
-          </div>
-        </section>
+          </section>
+        </div>
 
         {/* ── About ── */}
         <section className="section" data-od-id="about" id="about">
