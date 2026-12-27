@@ -437,6 +437,7 @@ h3 {
 
 .topnav-inner {
   position: relative;
+  max-width: 1280px;
   display: flex;
   align-items: center;
   justify-content: space-between;
