@@ -39,7 +39,10 @@ export default function CompanyPage({ page }: { page: 'about' | 'work' | 'govern
       {page === 'governance' && <GovernanceContent />}
     </main>
     <footer className="pagefoot"><div className="container pagefoot-inner">
-      <a className="logo-title" href="/">Future Modern</a>
+      <div className="logo">
+        <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '24px', width: 'auto' }} />
+        <div className="logo-text"><span className="logo-title" style={{ fontSize: '14px' }}>$BUILD<span>.</span>Store</span><span className="logo-sub" style={{ fontSize: '10px' }}>FUTURE MODERN</span></div>
+      </div>
       <nav className="pagefoot-links" aria-label="Footer navigation">
         <a href="/about">About</a><a href="/work">Work</a><a href="/governance">Governance</a><a href={`${STORE}/partners`}>Product partners</a><a href={`${STORE}/team`}>Member directory</a><a href={`${STORE}/policies/privacy`}>Privacy</a><a href={`${STORE}/policies`}>Terms</a><a href="/#membership">Whitelist</a><a href={STORE}>$BUILD.Store</a>
       </nav><span>© Future Modern Builderberg LLC</span>

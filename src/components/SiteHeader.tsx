@@ -45,9 +45,9 @@ export default function SiteHeader({ onProject, onTalent }: { onProject: () => v
   return <>
     <header className="topnav" data-od-id="topnav">
       <div className="container topnav-inner">
-        <a className="logo" href="/" aria-label="Future Modern home">
+        <a className="logo" href="https://build.afuturemodern.com/" aria-label="Future Modern: visit $BUILD.Store">
           <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '32px', width: 'auto' }} />
-          <div className="logo-text"><span className="logo-title">Future Modern</span><span className="logo-sub">Creative cooperative</span></div>
+          <div className="logo-text"><span className="logo-title">$BUILD<span>.</span>Store</span><span className="logo-sub">FUTURE MODERN</span></div>
         </a>
         <nav aria-label="Main navigation">{navigation}</nav>
         <div className="nav-actions">
@@ -60,7 +60,7 @@ export default function SiteHeader({ onProject, onTalent }: { onProject: () => v
     </header>
     <div ref={menuRef} className={`mobile-overlay${open ? ' open' : ''}`} id="mobileOverlay" role="dialog" aria-modal="true" aria-label="Navigation" hidden={!open}>
       <div className="mobile-overlay-header">
-        <a className="logo" href="/" aria-label="Future Modern home"><img src="/images/brand/turtle-logo.png" alt="" style={{ height: '26px', width: 'auto' }} /><span className="logo-title">Future Modern</span></a>
+        <a className="logo" href="https://build.afuturemodern.com/" aria-label="Future Modern: visit $BUILD.Store"><img src="/images/brand/turtle-logo.png" alt="" style={{ height: '26px', width: 'auto' }} /><div className="logo-text"><span className="logo-title">$BUILD<span>.</span>Store</span><span className="logo-sub">FUTURE MODERN</span></div></a>
         <button className="close-btn" aria-label="Close menu" onClick={() => setOpen(false)}>✕</button>
       </div>
       <nav aria-label="Mobile navigation" style={{ marginBottom: 'var(--gap-lg)' }}>{navigation}</nav>
