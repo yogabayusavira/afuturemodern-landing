@@ -3275,12 +3275,26 @@ h3 {
 
 
 /* Company-page covers use the same imagery and overlay treatment as the landing hero. */
-.company-image-hero { position: relative; background-position: center; background-size: cover; }
-.company-image-hero { min-height: clamp(15rem, 35vw, 30rem); }
-.company-image-hero .hero-overlay { background: linear-gradient(180deg, rgba(13,13,13,.72), rgba(13,13,13,.48) 45%, var(--bg)); }
-.company-page-intro { padding-block: var(--gap-xl); }
-.company-page-intro h1 { max-width: 18ch; margin: var(--gap-sm) 0 var(--gap-md); color: var(--white); }
-.company-page-intro .lead { max-width: 60ch; }
+.company-image-hero { position: relative; background-position: center 20%; background-size: cover; min-height: clamp(22rem, 55svh, 34rem); }
+.company-image-hero .hero-overlay { background: linear-gradient(180deg, rgba(13,13,13,.12), rgba(13,13,13,.22) 45%, var(--bg)); }
+.company-page-intro { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: var(--gap-lg); padding-block: var(--gap-xl); border-bottom: 1px solid var(--border); }
+.company-page-intro h1 { max-width: 18ch; margin: var(--gap-sm) 0 0; color: var(--white); font-size: clamp(2.4rem, 4vw, 3.5rem); line-height: 1.08; letter-spacing: .03em; }
+.company-page-intro h1 span { background: linear-gradient(90deg, var(--accent), var(--magenta), var(--green)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.company-page-intro .lead { max-width: 46ch; }
+.work-introduction .lead + .lead { margin-top: var(--gap-md); }
+.work-directory-heading { max-width: 68ch; margin-bottom: var(--gap-xl); }
+.work-directory-heading h2 { margin-bottom: var(--gap-md); }
+.work-list { display: grid; gap: var(--gap-md); list-style: none; margin: 0; padding: 0; }
+.work-list-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--gap-lg); padding: var(--gap-md); color: var(--fg); transition: border-color .2s; }
+.work-list-item:hover { border-color: var(--accent); }
+.work-list-item:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.work-list-image { display: grid; place-items: center; min-width: 0; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); border-radius: var(--radius); }
+.work-list-image img { width: 100%; height: 100%; object-fit: contain; }
+.work-list-copy { padding: var(--gap-sm); }
+.work-list-copy h3 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 4px 0 var(--gap-sm); }
+.work-list-copy p { color: var(--muted); line-height: 1.6; }
+.work-list-action { display: inline-block; margin-top: var(--gap-md); color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+.work-list .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .governance-content { max-width: 900px; padding-block: var(--gap-xl) var(--gap-2xl); }
 .governance-diagram { max-width: 768px; margin: 0 auto var(--gap-xl); }
 .governance-diagram-scroll { overflow-x: auto; }
@@ -3303,11 +3317,14 @@ h3 {
 .governance-faq-item button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: var(--gap-md); padding: 0; border: 0; background: transparent; color: var(--fg); text-align: left; font: 600 18px var(--font-display); }
 .governance-faq-item button:focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
 .governance-faq-item p { margin-top: var(--gap-sm); color: var(--muted); font-size: 14px; line-height: 1.6; }
-.company-cta { min-height: 380px; padding: var(--gap-xl) var(--gutter); }
 .company-cta .lead { margin: var(--gap-md) auto; color: var(--fg); }
 .company-cta .hero-cta { justify-content: center; }
 .company-cta .btn { justify-content: center; }
 @media (max-width: 640px) {
+  .company-page-intro, .work-list-item { grid-template-columns: 1fr; }
+  .company-page-intro { align-items: start; gap: var(--gap-md); }
+  .work-list-item { gap: var(--gap-sm); }
   .governance-diagram-hint { display: block; }
   .governance-diagram-frame { min-width: 640px; }
+  .company-cta { background-position: 25% center; }
 }

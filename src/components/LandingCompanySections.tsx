@@ -2,13 +2,14 @@ import { useEffect, useRef } from 'react'
 
 const BUILD_STORE_URL = 'https://build.afuturemodern.com/'
 
-export function AboutSection() {
+export function AboutSection({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? 'h1' : 'h2'
   return (
 <section className="section" data-od-id="about" id="about">
           <div className="container">
             <p className="section-label">About Future Modern</p>
             <div style={{ marginBottom: 'var(--gap-xl)', maxWidth: '72ch' }}>
-              <h2 style={{ marginBottom: 'var(--gap-md)' }}>The world's first <span style={{ background: 'linear-gradient(90deg, var(--accent), var(--magenta), var(--green))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Venture Labor Cooperative.</span></h2>
+              <Heading className={asPage ? 'h2' : undefined} style={{ marginBottom: 'var(--gap-md)' }}>The world's first <span style={{ background: 'linear-gradient(90deg, var(--accent), var(--magenta), var(--green))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Venture Labor Cooperative.</span></Heading>
               <p className="lead" style={{ maxWidth: '100%' }}>Future Modern is a cooperative talent agency operating at the intersection of art, tech and culture to deliver creative strategy, managed services, and labor solutions through a nexus of 1,000+ members and partners, many with Unicorn startup, FAANG, and Fortune 500 experience.</p>
               <p className="lead" style={{ maxWidth: '100%', marginTop: 'var(--gap-sm)', fontStyle: 'italic', fontSize: '15px', color: 'var(--magenta)' }}>We're not trying to be special. We are special. We don't care if anyone sees it.</p>
               <p className="company-resource-links"><a href="/governance">Explore cooperative governance <span aria-hidden="true">→</span></a><a href={`${BUILD_STORE_URL}partners`}>Explore product partners <span aria-hidden="true">→</span></a></p>
