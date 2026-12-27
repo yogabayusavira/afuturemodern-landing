@@ -71,7 +71,7 @@ function Work() {
   return <>
     <PageImage image="/images/pillars/artist.webp" />
     <section className="section work-introduction"><div className="container grid-2">
-      <div><p className="section-label">Our approach</p><h1 className="h2">The people are the proof.</h1></div>
+      <div><p className="section-label">Our approach</p><h1 className="h2">The people are <span className="work-heading-gradient">the proof.</span></h1></div>
       <div><p className="lead">We exist to acknowledge and compensate the expression of original ideas and labor that move culture forward. Provenance first, then everything else.</p><p className="lead">Future Modern curates contributors, vets incoming RFPs, and assembles cross-pillar teams across STEM, Creative Media and Professional Services.</p></div>
     </div></section>
     <section className="section work-directory" aria-labelledby="selected-work-title"><div className="container">

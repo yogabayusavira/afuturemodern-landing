@@ -3281,9 +3281,11 @@ h3 {
 .company-page-intro h1 { max-width: 18ch; margin: var(--gap-sm) 0 0; color: var(--white); font-size: clamp(2.4rem, 4vw, 3.5rem); line-height: 1.08; letter-spacing: .03em; }
 .company-page-intro h1 span { background: linear-gradient(90deg, #a6b5ff, #f19ad6, #83e1bf); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .company-page-intro .lead { max-width: 46ch; }
+.work-heading-gradient { background: linear-gradient(90deg, #a6b5ff, #f19ad6, #83e1bf); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.work-introduction .lead, .work-directory-heading .lead { color: #c7c4be; }
 .work-introduction .lead + .lead { margin-top: var(--gap-md); }
 .work-directory-heading { max-width: 68ch; margin-bottom: var(--gap-xl); }
-.work-directory-heading h2 { margin-bottom: var(--gap-md); }
+.work-directory-heading h2 { margin-bottom: var(--gap-md); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
 .work-list { display: grid; gap: var(--gap-md); list-style: none; margin: 0; padding: 0; }
 .work-list-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--gap-lg); padding: var(--gap-md); color: var(--fg); transition: border-color .2s; }
 .work-list-item:hover { border-color: var(--accent); }
