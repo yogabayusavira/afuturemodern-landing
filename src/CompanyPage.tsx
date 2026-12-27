@@ -45,7 +45,7 @@ function PageImage({ image }: { image: string }) {
 function PageHero({ image, label, title, accent, description }: { image: string; label: string; title: string; accent: string; description: string }) {
   return <header>
     <PageImage image={image} />
-    <div className="container company-page-intro"><div><p className="section-label">{label}</p><h1>{title.slice(0, -accent.length)}<span>{accent}</span></h1></div><p className="lead">{description}</p></div>
+    <div className="container company-page-intro"><div><p className="section-label">{label}</p><h1>{title.slice(0, -accent.length)}<span>{accent}</span></h1></div><div><p className="lead">{description}</p><p className="governance-topics-label">Explore how the cooperative works</p><nav className="governance-jump" aria-label="Governance topics"><a href="#tier">People and participation</a><a href="#revenue">Pay and revenue</a><a href="#voting">Voting and change</a><a href="#governance-diagram">Explore the framework diagram</a></nav></div></div>
   </header>
 }
 
@@ -68,6 +68,9 @@ function About() {
 }
 
 function Work() {
+  const [category, setCategory] = useState('All')
+  const categories = Array.from(new Set(portfolioItems.map(item => item.category))).sort()
+  const visibleItems = category === 'All' ? portfolioItems : portfolioItems.filter(item => item.category === category)
   return <>
     <PageImage image="/images/pillars/artist.webp" />
     <section className="section work-introduction"><div className="container grid-2">
@@ -76,7 +79,8 @@ function Work() {
     </div></section>
     <section className="section work-directory" aria-labelledby="selected-work-title"><div className="container">
       <div className="work-directory-heading"><p className="section-label">Selected works</p><h2 id="selected-work-title">Explore the work</h2><p className="lead">Browse projects across our three pillars. Select a project to visit its site or published work.</p><p className="company-resource-links"><a href={`${STORE}/case-studies`}>View published case studies <span aria-hidden="true">→</span></a></p></div>
-      <ol className="work-list">{portfolioItems.map(item => <li key={item.title}>
+      <div className="work-filter"><label htmlFor="work-category">Filter by category</label><select id="work-category" value={category} onChange={event => setCategory(event.target.value)}><option value="All">All categories</option>{categories.map(name => <option key={name} value={name}>{name}</option>)}</select><span aria-live="polite">{visibleItems.length} {visibleItems.length === 1 ? 'project' : 'projects'}</span></div>
+      <ol className="work-list">{visibleItems.map(item => <li key={item.title}>
         <a className="work-list-item card" href={item.url} target="_blank" rel="noopener noreferrer">
           <div className="work-list-image"><img src={item.image} alt="" loading="lazy" /></div>
           <div className="work-list-copy"><span className="works-bento-cat">{item.category}</span><h3>{item.title}</h3><p>{item.description}</p><span className="work-list-action">View project <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></span></div>

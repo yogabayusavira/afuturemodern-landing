@@ -26,12 +26,7 @@ export default function GovernancePage() {
         entries={getEntriesForPage("/governance")}
         pageUrl="https://afuturemodern.com/governance"
       />
-      <div className="governance-diagram">
-        <p className="governance-diagram-hint">Scroll sideways to explore the diagram.</p>
-        <div className="governance-diagram-scroll" tabIndex={0} role="region" aria-label="Venture Labor OS diagram, scroll sideways to explore">
-          <div className="governance-diagram-frame"><VentureLaborConstellation /></div>
-        </div>
-      </div>
+      <p className="governance-notice">Version 0.1 · Shape locked · Wording pending counsel review and Member countersignature.</p>
 
       {/* Section 1 · Tier Ladder */}
       <Section
@@ -348,12 +343,23 @@ export default function GovernancePage() {
         ]}
       />
 
-      <div className="governance-version">
-        <p>
-          Version 0.1 · Shape locked · Wording pending counsel review
-          and Member countersignature.
-        </p>
-      </div>
+      <section className="governance-diagram" id="governance-diagram" aria-labelledby="governance-diagram-title">
+        <p className="section-label">The framework</p><h2 id="governance-diagram-title">Explore the Venture Labor OS.</h2>
+        <div className="values-card governance-diagram-card">
+          <p className="lead">The people, platform, client, treasury and $BUILD token in the Venture Labor OS.</p>
+          <p className="governance-diagram-hint">Scroll sideways to explore the diagram.</p>
+          <div className="governance-diagram-scroll" tabIndex={0} role="region" aria-label="Venture Labor OS diagram, scroll sideways to explore">
+            <div className="governance-diagram-frame"><VentureLaborConstellation /></div>
+          </div>
+          <div className="governance-diagram-key" aria-label="Diagram participants">
+            <p><strong>Contributor</strong><span>Skills, relationships and domain expertise</span></p>
+            <p><strong>Platform</strong><span>Infrastructure, brand, distribution and leverage</span></p>
+            <p><strong>Client / deal</strong><span>Revenue generated; 85% to direct labor</span></p>
+            <p><strong>Treasury</strong><span>Cooperative operations and shared infrastructure</span></p>
+            <p><strong>Liquidity pool / $BUILD</strong><span>Passive equity accrual and mobilization</span></p>
+          </div>
+        </div>
+      </section>
 
       <div>
         <FaqSection />
@@ -427,24 +433,22 @@ function Section({
   return (
     <section id={id} className="governance-section">
       <Card>
-        <CardEyebrow>{eyebrow}</CardEyebrow>
-        <CardTitle>{title}</CardTitle>
-        <div>
-          {body}
-        </div>
+        <div className="governance-card-heading"><CardEyebrow>{eyebrow}</CardEyebrow><CardTitle>{title}</CardTitle></div>
+        <div className="governance-card-detail"><div>{body}</div>
         {links && links.length > 0 && (
           <div className="governance-links">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="btn btn-secondary hero-store-link"
+                className="btn btn-primary"
               >
                 {l.label}
               </a>
             ))}
           </div>
         )}
+        </div>
       </Card>
     </section>
   );

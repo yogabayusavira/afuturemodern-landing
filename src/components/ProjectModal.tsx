@@ -693,7 +693,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                       checked={data.termsAccepted}
                       onChange={(e) => { update({ termsAccepted: e.target.checked }); clearError('termsAccepted') }}
                     />
-                    <span>I agree to the <a href="#" onClick={(e) => e.preventDefault()} className="link-placeholder">Terms</a> <span className="required">*</span></span>
+                    <span>I agree to the <a href="https://build.afuturemodern.com/policies" target="_blank" rel="noopener noreferrer">Terms</a> <span className="required">*</span></span>
                   </label>
                   {errors.termsAccepted && <p className="field-error">{errors.termsAccepted}</p>}
                 </div>
@@ -705,7 +705,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                       checked={data.laborValueOptIn}
                       onChange={(e) => update({ laborValueOptIn: e.target.checked })}
                     />
-                    <span>I'd like to participate in labor-value data research. See <a href="#" onClick={(e) => e.preventDefault()} className="link-placeholder">Data Use Policy</a>.</span>
+                    <span>I'd like to participate in labor-value data research. See <a href="https://build.afuturemodern.com/data-use-policy" target="_blank" rel="noopener noreferrer">Data Use Policy</a>.</span>
                   </label>
                 </div>
               </>
@@ -984,7 +984,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                       checked={data.termsAccepted}
                       onChange={(e) => { update({ termsAccepted: e.target.checked }); clearError('termsAccepted') }}
                     />
-                    <span>I agree to the <a href="#" onClick={(e) => e.preventDefault()} className="link-placeholder">Terms</a> <span className="required">*</span></span>
+                    <span>I agree to the <a href="https://build.afuturemodern.com/policies" target="_blank" rel="noopener noreferrer">Terms</a> <span className="required">*</span></span>
                   </label>
                   {errors.termsAccepted && <p className="field-error">{errors.termsAccepted}</p>}
                 </div>
@@ -996,7 +996,7 @@ export default function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
                       checked={data.laborValueOptIn}
                       onChange={(e) => update({ laborValueOptIn: e.target.checked })}
                     />
-                    <span>I'd like to participate in labor-value data research. See <a href="#" onClick={(e) => e.preventDefault()} className="link-placeholder">Data Use Policy</a>.</span>
+                    <span>I'd like to participate in labor-value data research. See <a href="https://build.afuturemodern.com/data-use-policy" target="_blank" rel="noopener noreferrer">Data Use Policy</a>.</span>
                   </label>
                 </div>
               </>
