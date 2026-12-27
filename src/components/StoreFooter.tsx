@@ -34,7 +34,7 @@ export default function StoreFooter() {
       <img className="store-footer-watermark" aria-hidden="true" src="/brand/footer-turtle-watermark.png" alt="" />
       <div className="store-footer-grid">
         <div className="store-footer-brand">
-          <a className="store-footer-wordmark" href="/">FUTURE MODERN</a>
+          <a className="store-footer-wordmark" href="/"><img src="/images/brand/turtle-logo.png" alt="" />FUTURE MODERN</a>
           <p>Future Modern organizes, staffs, and delivers work through $BUILD.Store.</p>
           <a className="store-footer-explore" href="/work">Explore our work →</a>
         </div>

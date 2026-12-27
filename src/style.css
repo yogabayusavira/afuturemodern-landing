@@ -3276,11 +3276,11 @@ h3 {
 
 /* Company-page covers use the same imagery and overlay treatment as the landing hero. */
 .company-image-hero { position: relative; background-position: center; background-size: cover; }
-.company-image-hero { min-height: clamp(26rem, 65svh, 42rem); display: flex; align-items: center; }
+.company-image-hero { min-height: clamp(15rem, 35vw, 30rem); }
 .company-image-hero .hero-overlay { background: linear-gradient(180deg, rgba(13,13,13,.72), rgba(13,13,13,.48) 45%, var(--bg)); }
-.company-image-hero-content { position: relative; z-index: 2; width: 100%; text-align: center; padding-block: var(--gap-2xl); }
-.company-image-hero h1 { max-width: 18ch; margin: var(--gap-sm) auto var(--gap-md); color: var(--white); }
-.company-image-hero .lead { max-width: 54ch; margin-inline: auto; color: var(--fg); }
+.company-page-intro { padding-block: var(--gap-xl); }
+.company-page-intro h1 { max-width: 18ch; margin: var(--gap-sm) 0 var(--gap-md); color: var(--white); }
+.company-page-intro .lead { max-width: 60ch; }
 .governance-content { max-width: 900px; padding-block: var(--gap-xl) var(--gap-2xl); }
 .governance-diagram { max-width: 768px; margin: 0 auto var(--gap-xl); }
 .governance-diagram-scroll { overflow-x: auto; }

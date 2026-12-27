@@ -39,9 +39,9 @@ export default function CompanyPage({ page }: { page: 'about' | 'work' | 'govern
 }
 
 function PageHero({ image, label, title, description }: { image: string; label: string; title: string; description: string }) {
-  return <header className="company-image-hero" style={{ backgroundImage: `url(${image})` }}>
-    <div className="hero-overlay" aria-hidden="true" />
-    <div className="container company-image-hero-content"><p className="section-label">{label}</p><h1>{title}</h1><p className="lead">{description}</p></div>
+  return <header>
+    <div className="company-image-hero" style={{ backgroundImage: `url(${image})` }} aria-hidden="true"><div className="hero-overlay" /></div>
+    <div className="container company-page-intro"><p className="section-label">{label}</p><h1>{title}</h1><p className="lead">{description}</p></div>
   </header>
 }
 
