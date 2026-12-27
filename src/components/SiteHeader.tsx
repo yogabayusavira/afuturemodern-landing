@@ -64,7 +64,7 @@ export default function SiteHeader({ onProject, onTalent }: { onProject: () => v
         <button className="close-btn" aria-label="Close menu" onClick={() => setOpen(false)}>✕</button>
       </div>
       <nav aria-label="Mobile navigation" style={{ marginBottom: 'var(--gap-lg)' }}>{navigation}</nav>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-sm)' }}>
+      <div className="mobile-menu-actions">
         <button className="btn btn-primary" onClick={() => { setOpen(false); onProject() }}>Start a project</button>
         <button className="btn btn-join" onClick={() => { setOpen(false); onTalent() }}>Join the cooperative</button>
         <a className="btn btn-secondary nav-store" href="https://build.afuturemodern.com/">Visit $BUILD.Store<span className="nav-store-corner"><span className="nav-store-season">Season 1</span></span>{decoration && <span className={`nav-store-decoration nav-store-decoration--${decoration}`} aria-hidden="true" />}</a>
