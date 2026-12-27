@@ -3,4 +3,7 @@
   <url>
     <loc>https://afuturemodern.com/</loc>
   </url>
+  <url><loc>https://afuturemodern.com/about</loc></url>
+  <url><loc>https://afuturemodern.com/work</loc></url>
+  <url><loc>https://afuturemodern.com/governance</loc></url>
 </urlset>

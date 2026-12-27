@@ -1,0 +1,63 @@
+import { useEffect, useState } from 'react'
+
+const pages = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/work', label: 'Work' },
+  { href: '/governance', label: 'Governance' },
+]
+
+export default function SiteHeader({ onProject, onTalent }: { onProject: () => void; onTalent: () => void }) {
+  const [open, setOpen] = useState(false)
+  const [decoration, setDecoration] = useState<'christmas' | 'new-year' | null>(null)
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
+  useEffect(() => {
+    let timer: number
+    const update = () => {
+      window.clearTimeout(timer)
+      const now = new Date(), month = now.getMonth(), day = now.getDate()
+      setDecoration(month === 11 && day < 30 ? 'christmas' : (month === 11 && day >= 30) || (month === 0 && day <= 3) ? 'new-year' : null)
+      timer = window.setTimeout(update, new Date(now.getFullYear(), month, day + 1).getTime() - now.getTime())
+    }
+    update()
+    document.addEventListener('visibilitychange', update)
+    return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', update) }
+  }, [])
+  const current = window.location.pathname.replace(/\/$/, '') || '/'
+  const navigation = pages.map(({ href, label }) => (
+    <a key={href} href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>
+  ))
+  return <>
+    <header className="topnav" data-od-id="topnav">
+      <div className="container topnav-inner">
+        <a className="logo" href="/" aria-label="Future Modern home">
+          <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '32px', width: 'auto' }} />
+          <div className="logo-text"><span className="logo-title">Future Modern</span><span className="logo-sub">Creative cooperative</span></div>
+        </a>
+        <nav aria-label="Main navigation">{navigation}</nav>
+        <div className="nav-actions">
+          <button className="btn btn-primary" onClick={onProject}>Start a project</button>
+          <a className="btn btn-secondary nav-store" href="https://build.afuturemodern.com/">$BUILD.Store<span className="nav-store-corner"><span className="nav-store-season">Season 1</span></span>{decoration && <span className={`nav-store-decoration nav-store-decoration--${decoration}`} aria-hidden="true" />}</a>
+        </div>
+        <button className="nav-toggle" aria-label="Open menu" aria-expanded={open} aria-controls="mobileOverlay" onClick={() => setOpen(true)}>☰</button>
+      </div>
+    </header>
+    <div className={`mobile-overlay${open ? ' open' : ''}`} id="mobileOverlay" hidden={!open}>
+      <div className="mobile-overlay-header">
+        <a className="logo" href="/" aria-label="Future Modern home"><img src="/images/brand/turtle-logo.png" alt="" style={{ height: '26px', width: 'auto' }} /><span className="logo-title">Future Modern</span></a>
+        <button className="close-btn" aria-label="Close menu" onClick={() => setOpen(false)}>✕</button>
+      </div>
+      <nav aria-label="Mobile navigation" style={{ marginBottom: 'var(--gap-lg)' }}>{navigation}</nav>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-sm)' }}>
+        <button className="btn btn-primary" onClick={() => { setOpen(false); onProject() }}>Start a project</button>
+        <button className="btn btn-join" onClick={() => { setOpen(false); onTalent() }}>Join the cooperative</button>
+        <a className="btn btn-secondary nav-store" href="https://build.afuturemodern.com/">Visit $BUILD.Store<span className="nav-store-corner"><span className="nav-store-season">Season 1</span></span>{decoration && <span className={`nav-store-decoration nav-store-decoration--${decoration}`} aria-hidden="true" />}</a>
+      </div>
+    </div>
+  </>
+}

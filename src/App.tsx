@@ -3,58 +3,15 @@ import './style.css'
 import TalentModal from './components/TalentModal'
 import ProjectModal from './components/ProjectModal'
 import ExperimentShowcase from './components/ExperimentShowcase'
+import SiteHeader from './components/SiteHeader'
 import { experimentItems } from './data/portfolio'
 import { AFFILIATIONS, logoSize } from './data/contributorAffiliations'
 
 const BUILD_STORE_URL = 'https://build.afuturemodern.com/'
 
-type StoreDecoration = 'christmas' | 'new-year' | null
-
-function SeasonStoreLink({ decoration }: { decoration: StoreDecoration }) {
-  return (
-    <a className="btn btn-secondary nav-store" href={BUILD_STORE_URL}>
-      <span>$BUILD.Store</span>
-      <span className="nav-store-corner">
-        <span className="nav-store-season">Season 1</span>
-      </span>
-      {decoration && <span className={`nav-store-decoration nav-store-decoration--${decoration}`} aria-hidden="true" />}
-    </a>
-  )
-}
-
 export default function App() {
-  const [mobileOpen, setMobileOpen] = useState(false)
   const [talentModalOpen, setTalentModalOpen] = useState(false)
   const [projectModalOpen, setProjectModalOpen] = useState(false)
-  const [storeDecoration, setStoreDecoration] = useState<StoreDecoration>(null)
-
-  useEffect(() => {
-    let timer: number
-
-    function updateStoreDecoration() {
-      window.clearTimeout(timer)
-      const now = new Date()
-      const day = now.getDate()
-      const month = now.getMonth()
-      if (month === 11 && day < 30) {
-        setStoreDecoration('christmas')
-      } else if ((month === 11 && day >= 30) || (month === 0 && day <= 3)) {
-        setStoreDecoration('new-year')
-      } else {
-        setStoreDecoration(null)
-      }
-
-      const midnight = new Date(now.getFullYear(), now.getMonth(), day + 1)
-      timer = window.setTimeout(updateStoreDecoration, midnight.getTime() - now.getTime())
-    }
-
-    updateStoreDecoration()
-    document.addEventListener('visibilitychange', updateStoreDecoration)
-    return () => {
-      window.clearTimeout(timer)
-      document.removeEventListener('visibilitychange', updateStoreDecoration)
-    }
-  }, [])
 
   // Wave lines connecting People section → three Pillar cards
   const waveWrapperRef = useRef<HTMLDivElement>(null)
@@ -113,55 +70,7 @@ export default function App() {
 
   return (
     <div className="landing-page">
-      {/* ── Top Navigation ── */}
-      <header className="topnav" data-od-id="topnav">
-        <div className="container topnav-inner">
-          <a className="logo" href={BUILD_STORE_URL} aria-label="Future Modern: visit $BUILD.Store">
-            <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '32px', width: 'auto' }} />
-            <div className="logo-text">
-              <span className="logo-title">$BUILD<span>.</span>Store</span>
-              <span className="logo-sub">FUTURE MODERN</span>
-            </div>
-          </a>
-          <nav>
-            <a href="#about">About</a>
-            <a href="#how-it-works">How We Work</a>
-            <a href="#manifesto">Philosophy</a>
-            <a href="#portfolio">Portfolio</a>
-          </nav>
-          <div className="nav-actions">
-            <button className="btn btn-join" onClick={() => setTalentModalOpen(true)}>Join the cooperative</button>
-            <button className="btn btn-primary" onClick={() => setProjectModalOpen(true)}>Start a project</button>
-            <SeasonStoreLink decoration={storeDecoration} />
-          </div>
-          <button className="nav-toggle" aria-label="Menu" onClick={() => setMobileOpen(true)}>☰</button>
-        </div>
-      </header>
-
-      {/* ── Mobile Overlay ── */}
-      <div className={`mobile-overlay${mobileOpen ? ' open' : ''}`} id="mobileOverlay">
-        <div className="mobile-overlay-header">
-          <a className="logo" href={BUILD_STORE_URL} aria-label="Future Modern: visit $BUILD.Store">
-            <img src="/images/brand/turtle-logo.png" alt="" style={{ height: '26px', width: 'auto' }} />
-            <div className="logo-text">
-              <span className="logo-title">$BUILD<span>.</span>Store</span>
-              <span className="logo-sub">FUTURE MODERN</span>
-            </div>
-          </a>
-          <button className="close-btn" onClick={() => setMobileOpen(false)}>✕</button>
-        </div>
-        <nav style={{ marginBottom: 'var(--gap-lg)' }}>
-          <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
-          <a href="#how-it-works" onClick={() => setMobileOpen(false)}>How We Work</a>
-          <a href="#manifesto" onClick={() => setMobileOpen(false)}>Philosophy</a>
-          <a href="#portfolio" onClick={() => setMobileOpen(false)}>Portfolio</a>
-        </nav>
-        <div style={{ marginTop: 'var(--gap-md)', display: 'flex', flexDirection: 'column', gap: 'var(--gap-sm)' }}>
-          <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={() => { setMobileOpen(false); setProjectModalOpen(true) }}>Start a project</button>
-          <button className="btn btn-join" style={{ width: '100%', justifyContent: 'center' }} onClick={() => { setMobileOpen(false); setTalentModalOpen(true) }}>Join the cooperative</button>
-          <SeasonStoreLink decoration={storeDecoration} />
-        </div>
-      </div>
+      <SiteHeader onProject={() => setProjectModalOpen(true)} onTalent={() => setTalentModalOpen(true)} />
 
       <main id="content">
 
@@ -219,7 +128,7 @@ export default function App() {
               <h2 style={{ marginBottom: 'var(--gap-md)' }}>The world's first <span style={{ background: 'linear-gradient(90deg, var(--accent), var(--magenta), var(--green))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Venture Labor Cooperative.</span></h2>
               <p className="lead" style={{ maxWidth: '100%' }}>Future Modern is a cooperative talent agency operating at the intersection of art, tech and culture to deliver creative strategy, managed services, and labor solutions through a nexus of 1,000+ members and partners, many with Unicorn startup, FAANG, and Fortune 500 experience.</p>
               <p className="lead" style={{ maxWidth: '100%', marginTop: 'var(--gap-sm)', fontStyle: 'italic', fontSize: '15px', color: 'var(--magenta)' }}>We're not trying to be special. We are special. We don't care if anyone sees it.</p>
-              <p className="company-resource-links"><a href={`${BUILD_STORE_URL}governance`}>Explore cooperative governance <span aria-hidden="true">→</span></a><a href={`${BUILD_STORE_URL}partners`}>Explore product partners <span aria-hidden="true">→</span></a></p>
+              <p className="company-resource-links"><a href="/governance">Explore cooperative governance <span aria-hidden="true">→</span></a><a href={`${BUILD_STORE_URL}partners`}>Explore product partners <span aria-hidden="true">→</span></a></p>
             </div>
             <div className="grid-3" style={{ marginTop: 'var(--gap-xl)' }}>
               <div className="principle-card">
@@ -949,12 +858,13 @@ export default function App() {
             </div>
           </div>
           <div className="pagefoot-links">
-            <a href="#about">About</a>
+            <a href="/about">About</a>
+            <a href="/work">Work</a>
             <a href={`${BUILD_STORE_URL}team`}>Member directory</a>
             <a href={`${BUILD_STORE_URL}partners`}>Product partners</a>
             <a href={`${BUILD_STORE_URL}portfolio`}>Contributor portfolio</a>
             <a href={`${BUILD_STORE_URL}case-studies`}>Case studies</a>
-            <a href={`${BUILD_STORE_URL}governance`}>Governance</a>
+            <a href="/governance">Governance</a>
             <a href="#">Privacy</a>
             <a href="#">Terms</a>
             <a href="#">Whitelist</a>
