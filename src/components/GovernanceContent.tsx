@@ -1,32 +1,36 @@
-import type { ReactNode } from 'react'
+// Governance content ported from BUILD.Store main fe575c6.
+import { useState, type ReactNode } from 'react'
 import { VentureLaborConstellation } from './VentureLaborConstellation'
-import { getEntriesForPage } from '../data/governance-glossary'
+import { getEntriesForPage, type GlossaryEntry } from '../data/governance-glossary'
 
 type FaqItem = { question: string; answer: string }
-function Card({ children }: { children: ReactNode }) { return <div className="governance-card">{children}</div> }
+function Card({ children }: { children: ReactNode }) { return <div className="values-card governance-card">{children}</div> }
 function CardEyebrow({ children }: { children: ReactNode }) { return <p className="section-label">{children}</p> }
-function CardTitle({ children }: { children: ReactNode }) { return <h3>{children}</h3> }
-function Faq({ heading, items }: { eyebrow: string; heading: string; items: FaqItem[] }) {
-  const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }
-  return <section className="governance-faq"><h2>{heading}</h2>{items.map(item => <details key={item.question}><summary>{item.question}</summary>{item.answer.split('\n\n').map(p => <p key={p}>{p}</p>)}</details>)}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /></section>
+function CardTitle({ children }: { children: ReactNode }) { return <h2>{children}</h2> }
+function DefinedTermSchema({ entries, pageUrl }: { entries: GlossaryEntry[]; pageUrl: string }) {
+ const glossary = 'https://build.afuturemodern.com/glossary'
+ const schema = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', '@id': glossary, name: 'Future Modern canonical terminology', inDefinedTermSet: glossary, mainEntityOfPage: pageUrl, hasDefinedTerm: entries.map(entry => ({ '@type': 'DefinedTerm', '@id': `${glossary}#${entry.slug}`, identifier: entry.slug, name: entry.term, description: entry.shortDefinition, inDefinedTermSet: glossary, url: `${glossary}#${entry.slug}` })) }
+ return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+}
+function Faq({ eyebrow, heading, items }: { eyebrow: string; heading: string; items: FaqItem[] }) {
+ const [openIndex, setOpenIndex] = useState(items.length ? 0 : -1)
+ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }
+ return <section className="governance-faq"><CardEyebrow>{eyebrow}</CardEyebrow><h2>{heading}</h2><div className="values-card governance-faq-list">{items.map((item,index) => { const open=index === openIndex; const id=`faq-answer-${index}`; return <div className="value-list-item governance-faq-item" key={item.question}><button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpenIndex(current => current === index ? -1 : index)}><span>{item.question}</span><span aria-hidden="true">{open ? '−' : '+'}</span></button><div id={id} role="region" aria-label={item.question} hidden={!open}>{item.answer.split('\n\n').map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div></div> })}</div><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}/></section>
 }
 export default function GovernancePage() {
-  const glossary = 'https://build.afuturemodern.com/glossary'
-  const terms = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', '@id': glossary, name: 'Future Modern canonical terminology', mainEntityOfPage: 'https://afuturemodern.com/governance', hasDefinedTerm: getEntriesForPage('/governance').map(entry => ({ '@type': 'DefinedTerm', '@id': `${glossary}#${entry.slug}`, identifier: entry.slug, name: entry.term, description: entry.shortDefinition, inDefinedTermSet: glossary, url: `${glossary}#${entry.slug}` })) }
   return (
-    <div className="governance-content">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(terms) }} />
-      <CardEyebrow>Governance</CardEyebrow>
-      <h1>
-        The Venture Labor OS
-      </h1>
-      <p>
-        Owners ship better work than renters. The upside belongs to the
-        people who shipped it. Provenance, Discernment, Equity.
-      </p>
-
-      <div>
-        <VentureLaborConstellation />
+    <div className="container governance-content">
+      {/* DefinedTerm JSON-LD for every canonical term authoritatively
+          defined on this page. See /glossary for the full index. */}
+      <DefinedTermSchema
+        entries={getEntriesForPage("/governance")}
+        pageUrl="https://afuturemodern.com/governance"
+      />
+      <div className="governance-diagram">
+        <p className="governance-diagram-hint">Scroll sideways to explore the diagram.</p>
+        <div className="governance-diagram-scroll" tabIndex={0} role="region" aria-label="Venture Labor OS diagram, scroll sideways to explore">
+          <div className="governance-diagram-frame"><VentureLaborConstellation /></div>
+        </div>
       </div>
 
       {/* Section 1 · Tier Ladder */}
@@ -140,7 +144,7 @@ export default function GovernancePage() {
           </>
         }
         links={[
-          { label: "Trust &amp; security", href: "https://build.afuturemodern.com/trust" },
+          { label: "Trust & security", href: "https://build.afuturemodern.com/trust" },
           { label: "Audit log (admin)", href: "https://build.afuturemodern.com/admin/audit-log" },
         ]}
       />
@@ -344,27 +348,7 @@ export default function GovernancePage() {
         ]}
       />
 
-      {/* Full policy library */}
-      <section>
-        <h2>
-          Policy library
-        </h2>
-        <p>
-          Formal documents:{" "}
-          <a
-            href="https://build.afuturemodern.com/policies"
-          >
-            /policies
-          </a>
-          . Security:{" "}
-          <a href="https://build.afuturemodern.com/trust">
-            /trust
-          </a>
-          .
-        </p>
-      </section>
-
-      <div>
+      <div className="governance-version">
         <p>
           Version 0.1 · Shape locked · Wording pending counsel review
           and Member countersignature.
@@ -449,11 +433,12 @@ function Section({
           {body}
         </div>
         {links && links.length > 0 && (
-          <div>
+          <div className="governance-links">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
+                className="btn btn-secondary hero-store-link"
               >
                 {l.label}
               </a>

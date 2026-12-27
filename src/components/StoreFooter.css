@@ -1,0 +1,29 @@
+/* Public footer ported from BUILD.Store's src/components/Footer.tsx. */
+.store-footer { position: relative; background: radial-gradient(ellipse at 0% 100%, rgba(255,255,255,.05), transparent 40%), #0a0a0a; color: #fff; }
+.store-footer-upper { position: relative; overflow: hidden; }
+.store-footer-watermark { display: none; position: absolute; left: -34rem; top: 26rem; height: 42rem; width: auto; max-width: none; transform-origin: bottom left; transform: rotate(12deg); pointer-events: none; user-select: none; }
+.store-footer-grid { position: relative; z-index: 1; display: grid; width: 100%; margin-inline: auto; padding: 4rem 7%; column-gap: 2.5rem; row-gap: 3rem; }
+.store-footer a { text-decoration: none; transition: color .15s; }
+.store-footer a:hover { color: #e052b3; }
+.store-footer a:focus-visible { outline: 2px solid #e052b3; outline-offset: 3px; }
+.store-footer-wordmark { font-family: var(--font-display); font-size: clamp(2rem, 12vw, 3rem); line-height: 1; font-weight: 600; letter-spacing: -.025em; white-space: nowrap; }
+.store-footer-wordmark span { color: #e052b3; }
+.store-footer-brand p { max-width: 20rem; margin-top: 1.25rem; color: #a3a3a3; font-size: 1.125rem; line-height: 1.625; }
+.store-footer-explore { display: inline-block; margin-top: 1.75rem; color: #5b79f1; font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+.store-footer-group h2 { margin: 0; font-family: var(--font-display); color: #fff; font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -.025em; }
+.store-footer-group ul { padding: 0; margin: 1.5rem 0 0; list-style: none; color: #a3a3a3; font-size: 1.125rem; line-height: 1.75rem; }
+.store-footer-group li + li { margin-top: 1.25rem; }
+.store-footer-bottom { margin-inline: 3.5%; border-top: 1px solid #2a2a2a; }
+.store-footer-bottom-inner { display: flex; flex-direction: column; gap: 1.25rem; padding-block: 2rem; color: #a3a3a3; font-size: .875rem; line-height: 1.25rem; }
+.store-footer-legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; row-gap: .75rem; }
+.store-footer-legal a[aria-label] { color: #fff; }
+.store-footer-legal a[aria-label]:hover { color: #e052b3; }
+.store-footer-divider { height: 1.25rem; border-left: 1px solid #2a2a2a; }
+@media (min-width: 640px) { .store-footer-bottom-inner { flex-direction: row; align-items: center; justify-content: space-between; } }
+@media (min-width: 768px) {
+  .store-footer-watermark { display: block; }
+  .store-footer-grid { min-height: 52rem; grid-template-columns: 1.65fr 1fr 1fr 1fr; padding-top: 12rem; padding-bottom: 8rem; }
+  .store-footer-brand { padding-right: 3rem; }
+  .store-footer-wordmark { font-size: clamp(1.5rem, 3vw, 3rem); }
+}
+@media (min-width: 1280px) { .store-footer-wordmark { font-size: 3rem; } }

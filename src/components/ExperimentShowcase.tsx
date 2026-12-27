@@ -3,9 +3,10 @@ import type { PortfolioItem } from '../data/portfolio'
 
 interface Props {
   items: PortfolioItem[]
+  showIntro?: boolean
 }
 
-export default function ExperimentShowcase({ items }: Props) {
+export default function ExperimentShowcase({ items, showIntro = true }: Props) {
   const rafRef = useRef(0)
   const topStripRef = useRef<HTMLDivElement>(null)
   const bottomStripRef = useRef<HTMLDivElement>(null)
@@ -64,7 +65,7 @@ export default function ExperimentShowcase({ items }: Props) {
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
     >
-      <div style={{ textAlign: 'center', maxWidth: '56ch', margin: '0 auto var(--gap-xl)', paddingInline: 'var(--gutter)' }}>
+      {showIntro && <div style={{ textAlign: 'center', maxWidth: '56ch', margin: '0 auto var(--gap-xl)', paddingInline: 'var(--gutter)' }}>
         <p className="section-label">Selected Works</p>
         <h2 style={{ marginBottom: 'var(--gap-md)' }}>Work that moves culture.</h2>
         <p className="lead" style={{ maxWidth: '100%', marginTop: 'var(--gap-sm)' }}>
@@ -74,7 +75,7 @@ export default function ExperimentShowcase({ items }: Props) {
           <a href="https://build.afuturemodern.com/portfolio">Contributor portfolio <span aria-hidden="true">→</span></a>
           <a href="https://build.afuturemodern.com/case-studies">Case studies <span aria-hidden="true">→</span></a>
         </p>
-      </div>
+      </div>}
 
       {/* Top row */}
       <div className="experiment-strip" ref={topStripRef}
