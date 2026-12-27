@@ -865,9 +865,9 @@ export default function App() {
             <a href={`${BUILD_STORE_URL}portfolio`}>Contributor portfolio</a>
             <a href={`${BUILD_STORE_URL}case-studies`}>Case studies</a>
             <a href="/governance">Governance</a>
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-            <a href="#">Whitelist</a>
+            <a href={`${BUILD_STORE_URL}policies/privacy`}>Privacy</a>
+            <a href={`${BUILD_STORE_URL}policies`}>Terms</a>
+            <a href="#membership">Whitelist</a>
           </div>
           <span style={{ fontSize: '12px' }}>© Future Modern Builderberg LLC</span>
         </div>

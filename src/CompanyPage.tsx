@@ -41,7 +41,7 @@ export default function CompanyPage({ page }: { page: 'about' | 'work' | 'govern
     <footer className="pagefoot"><div className="container pagefoot-inner">
       <a className="logo-title" href="/">Future Modern</a>
       <nav className="pagefoot-links" aria-label="Footer navigation">
-        <a href="/about">About</a><a href="/work">Work</a><a href="/governance">Governance</a><a href={`${STORE}/partners`}>Product partners</a><a href={`${STORE}/team`}>Member directory</a><a href={STORE}>$BUILD.Store</a>
+        <a href="/about">About</a><a href="/work">Work</a><a href="/governance">Governance</a><a href={`${STORE}/partners`}>Product partners</a><a href={`${STORE}/team`}>Member directory</a><a href={`${STORE}/policies/privacy`}>Privacy</a><a href={`${STORE}/policies`}>Terms</a><a href="/#membership">Whitelist</a><a href={STORE}>$BUILD.Store</a>
       </nav><span>© Future Modern Builderberg LLC</span>
     </div></footer>
     <TalentModal isOpen={talentOpen} onClose={() => setTalentOpen(false)} />
@@ -52,7 +52,7 @@ export default function CompanyPage({ page }: { page: 'about' | 'work' | 'govern
 function About() {
   return <>
     <header className="company-hero"><p className="section-label">About Future Modern</p><h1>Built by the people doing the work.</h1><p className="lead">Future Modern is a cooperative talent agency operating at the intersection of art, tech and culture to deliver creative strategy, managed services, and labor solutions through a nexus of members and partners.</p></header>
-    <section className="company-copy"><h2>Why we built this</h2><p>Skilled labor pools its time and effort, and the upside on what gets shipped belongs to the people who shipped it. The cooperative is the structure. The people are the proof.</p><p>Future Modern curates contributors, vets incoming RFPs, and assembles cross-pillar teams across STEM, Creative Media and Professional Services.</p><p><a href="/governance">Explore how the cooperative is governed →</a></p></section>
+    <section className="company-copy"><h2>Why we built this</h2><p>Skilled labor pools its time and effort, and the upside on what gets shipped belongs to the people who shipped it. The cooperative is the structure. The people are the proof.</p><p>Future Modern curates contributors, vets incoming RFPs, and assembles cross-pillar teams across STEM, Creative Media and Professional Services.</p><p><a href="/#how-it-works">How we work →</a><a href="/#manifesto">Our philosophy →</a><a href="/governance">Explore how the cooperative is governed →</a></p></section>
     <section className="company-copy"><h2>People and partners</h2><p>Our network brings together contributors and partners across disciplines. Contributor affiliations are listed for context only and do not imply endorsement of Future Modern Builderberg LLC or $BUILD.Store.</p><div className="company-people">{people.map(([name, role, image]) => <article key={name}><img src={`/images/team/${image}.webp`} alt="" loading="lazy" /><h3>{name}</h3><p>{role}</p></article>)}</div><p><a href={`${STORE}/team`}>Member directory (members only) →</a> <a href={`${STORE}/partners`}>Explore product partners →</a></p></section>
     <section className="company-copy"><h2>Where the work happens</h2><p>$BUILD.Store is the platform Future Modern uses to organize, staff and deliver work.</p><p><a href={STORE}>Visit $BUILD.Store →</a></p></section>
   </>
