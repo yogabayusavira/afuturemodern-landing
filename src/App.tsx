@@ -219,6 +219,7 @@ export default function App() {
               <h2 style={{ marginBottom: 'var(--gap-md)' }}>The world's first <span style={{ background: 'linear-gradient(90deg, var(--accent), var(--magenta), var(--green))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Venture Labor Cooperative.</span></h2>
               <p className="lead" style={{ maxWidth: '100%' }}>Future Modern is a cooperative talent agency operating at the intersection of art, tech and culture to deliver creative strategy, managed services, and labor solutions through a nexus of 1,000+ members and partners, many with Unicorn startup, FAANG, and Fortune 500 experience.</p>
               <p className="lead" style={{ maxWidth: '100%', marginTop: 'var(--gap-sm)', fontStyle: 'italic', fontSize: '15px', color: 'var(--magenta)' }}>We're not trying to be special. We are special. We don't care if anyone sees it.</p>
+              <p className="company-resource-links"><a href={`${BUILD_STORE_URL}governance`}>Explore cooperative governance <span aria-hidden="true">→</span></a><a href={`${BUILD_STORE_URL}partners`}>Explore product partners <span aria-hidden="true">→</span></a></p>
             </div>
             <div className="grid-3" style={{ marginTop: 'var(--gap-xl)' }}>
               <div className="principle-card">
@@ -478,7 +479,7 @@ export default function App() {
               <h2 style={{ marginBottom: 'var(--gap-md)', maxWidth: '36ch' }}>The resumes speak for themselves.</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-md)', marginBottom: 'var(--gap-md)' }}>
                 <p className="lead" style={{ maxWidth: '100%' }}>The people who built this are already reputed in their fields. Top performers at the companies they passed through. Founding hires at platforms that went on to IPO. <strong><span style={{ background: 'linear-gradient(90deg, #5B7BFF, #FF5DCB)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 800 }}>Engineers</span></strong> at Caltech, Berkeley, and the Smithsonian. <strong><span style={{ background: 'linear-gradient(90deg, #FF5DCB, #10D995)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 800 }}>Designers and Writers</span></strong> at Columbia Records, Bad Boy, Mad Decent, Complex. <strong><span style={{ background: 'linear-gradient(90deg, #10D995, #5B7BFF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 800 }}>Operators</span></strong> at Microsoft, Amazon, Lenovo, Bird, WebMD, and the LADWP.</p>
-                <p className="lead" style={{ maxWidth: '100%', fontSize: '16px', color: 'var(--fg)', fontWeight: 500 }}>$BUILD.Store is the platform we built so the next generation of that talent doesn't have to leave a half-dozen companies to be paid what their work is worth. The cooperative is the structure. The people are the proof. Full public launch is this fall, but we're already running projects on $BUILD.Store. Apply for the whitelist <a href="#membership" style={{ textDecoration: 'underline dotted', textUnderlineOffset: '4px', color: 'inherit', cursor: 'pointer' }}>here</a>.</p>
+                <p className="lead" style={{ maxWidth: '100%', fontSize: '16px', color: 'var(--fg)', fontWeight: 500 }}>$BUILD.Store is the platform we built so the next generation of that talent doesn't have to leave a half-dozen companies to be paid what their work is worth. The cooperative is the structure. The people are the proof. Apply for the whitelist <a href="#membership" style={{ textDecoration: 'underline dotted', textUnderlineOffset: '4px', color: 'inherit', cursor: 'pointer' }}>here</a>.</p>
               </div>
               <div className="disclaimer-fine">Contributor affiliations are listed for context only and do not imply endorsement of Future Modern Builderberg LLC or $BUILD.Store.</div>
             </div>
@@ -871,6 +872,7 @@ export default function App() {
                       role="UI/UX Designer • Growth Marketer • Lead Generation Specialist"
                     />
                   </div>
+                  <p className="company-resource-links"><a href={`${BUILD_STORE_URL}team`}>Member directory (members only) <span aria-hidden="true">→</span></a></p>
                 </div>
               </div>
             </div>
@@ -947,7 +949,12 @@ export default function App() {
             </div>
           </div>
           <div className="pagefoot-links">
-            <a href="#">About</a>
+            <a href="#about">About</a>
+            <a href={`${BUILD_STORE_URL}team`}>Member directory</a>
+            <a href={`${BUILD_STORE_URL}partners`}>Product partners</a>
+            <a href={`${BUILD_STORE_URL}portfolio`}>Contributor portfolio</a>
+            <a href={`${BUILD_STORE_URL}case-studies`}>Case studies</a>
+            <a href={`${BUILD_STORE_URL}governance`}>Governance</a>
             <a href="#">Privacy</a>
             <a href="#">Terms</a>
             <a href="#">Whitelist</a>

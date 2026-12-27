@@ -70,6 +70,10 @@ export default function ExperimentShowcase({ items }: Props) {
         <p className="lead" style={{ maxWidth: '100%', marginTop: 'var(--gap-sm)' }}>
           A look at projects shipped by our member teams across STEM, Creative Media, and Professional Services.
         </p>
+        <p className="company-resource-links company-resource-links--centered">
+          <a href="https://build.afuturemodern.com/portfolio">Contributor portfolio <span aria-hidden="true">→</span></a>
+          <a href="https://build.afuturemodern.com/case-studies">Case studies <span aria-hidden="true">→</span></a>
+        </p>
       </div>
 
       {/* Top row */}
