@@ -29,7 +29,8 @@ export default function CompanyPage({ page }: { page: 'about' | 'work' | 'govern
     <main id="content">
       {page === 'about' && <About />}
       {page === 'work' && <Work />}
-      {page === 'governance' && <><PageHero image="/images/pillars/artist.webp" label="Governance" title="The Venture Labor OS" accent="Labor OS" description="Owners ship better work than renters. The upside belongs to the people who shipped it. Provenance, Discernment, Equity." /><div className="governance-page"><GovernanceContent /></div><CompanyCta title="Explore the policy library" description="Read the cooperative's formal documents and security information." links={[{ label: 'View policies', href: `${STORE}/policies` }, { label: 'Trust and security', href: `${STORE}/trust` }]} /></>}
+      {page === 'governance' && <><PageHero image="/images/pillars/artist.webp" label="Governance" title="The Venture Labor OS" accent="Labor OS" description="Owners ship better work than renters. The upside belongs to the people who shipped it. Provenance, Discernment, Equity." /><div className="governance-page"><GovernanceContent /></div></>}
+      <CompanyCta onProject={() => setProjectOpen(true)} onTalent={() => setTalentOpen(true)} />
     </main>
     <StoreFooter />
     <TalentModal isOpen={talentOpen} onClose={() => setTalentOpen(false)} />
@@ -48,10 +49,12 @@ function PageHero({ image, label, title, accent, description }: { image: string;
   </header>
 }
 
-function CompanyCta({ title, description, links }: { title: string; description: string; links: { label: string; href: string }[] }) {
+function CompanyCta({ onProject, onTalent }: { onProject: () => void; onTalent: () => void }) {
   return <section className="membership-card company-cta"><div className="membership-card-inner">
-    <h2>{title}</h2><p className="lead">{description}</p>
-    <div className="hero-cta">{links.map((link, index) => <a key={link.href} className={`btn ${index === 0 ? 'btn-primary' : 'btn-secondary hero-store-link'}`} href={link.href}>{link.label} <span aria-hidden="true">→</span></a>)}</div>
+    <p className="eyebrow">The Future Modernist</p>
+    <h2 style={{ marginBottom: 'var(--gap-md)' }}>A creator at heart —<br />artist, engineer, builder.</h2>
+    <p className="lead" style={{ margin: '0 auto var(--gap-lg)' }}>We have specialists, plenty of them. But the people who shape this cooperative are renaissance figures: comfortable directing a shoot in the morning, shipping a smart contract in the afternoon, sitting in a policy room that night.</p>
+    <div className="hero-cta"><button className="btn btn-primary" onClick={onProject}>Start a project</button><button className="btn btn-join" onClick={onTalent}>Join the cooperative</button></div>
   </div></section>
 }
 
@@ -60,8 +63,7 @@ function About() {
     <PageImage image="/images/pillars/artist.webp" />
     <AboutSection asPage />
     <WhySection />
-    <ValuesSection showDirectoryLink={false} />
-    <CompanyCta title="Explore Future Modern" description="Learn more about our work, our philosophy and our product partners." links={[{ label: 'How we work', href: '/#how-it-works' }, { label: 'Our philosophy', href: '/#manifesto' }, { label: 'Product partners', href: `${STORE}/partners` }, { label: 'Member directory (members only)', href: `${STORE}/team` }]} />
+    <ValuesSection />
   </>
 }
 
@@ -73,7 +75,7 @@ function Work() {
       <div><p className="lead">We exist to acknowledge and compensate the expression of original ideas and labor that move culture forward. Provenance first, then everything else.</p><p className="lead">Future Modern curates contributors, vets incoming RFPs, and assembles cross-pillar teams across STEM, Creative Media and Professional Services.</p></div>
     </div></section>
     <section className="section work-directory" aria-labelledby="selected-work-title"><div className="container">
-      <div className="work-directory-heading"><p className="section-label">Selected works</p><h2 id="selected-work-title">Explore the work</h2><p className="lead">Browse projects across our three pillars. Select a project to visit its site or published work.</p></div>
+      <div className="work-directory-heading"><p className="section-label">Selected works</p><h2 id="selected-work-title">Explore the work</h2><p className="lead">Browse projects across our three pillars. Select a project to visit its site or published work.</p><p className="company-resource-links"><a href={`${STORE}/case-studies`}>View published case studies <span aria-hidden="true">→</span></a></p></div>
       <ol className="work-list">{portfolioItems.map(item => <li key={item.title}>
         <a className="work-list-item card" href={item.url} target="_blank" rel="noopener noreferrer">
           <div className="work-list-image"><img src={item.image} alt="" loading="lazy" /></div>
@@ -81,6 +83,5 @@ function Work() {
         </a>
       </li>)}</ol>
     </div></section>
-    <CompanyCta title="More from the cooperative" description="Explore contributor work and published case studies on $BUILD.Store." links={[{ label: 'Contributor portfolio', href: `${STORE}/portfolio` }, { label: 'Case studies', href: `${STORE}/case-studies` }]} />
   </>
 }
