@@ -62,12 +62,12 @@ function About() {
   return <>
     <PageImage image="/images/pillars/artist.webp" />
     <AboutSection asPage />
-    <section className="section"><div className="container grid-2">
+    <section className="section about-added"><div className="container grid-2">
       <div><p className="section-label">People-powered, exclusively</p><h2>The resumes speak for <span className="work-heading-gradient">themselves.</span></h2></div>
       <div><p className="lead">The people who built Future Modern have worked across engineering, design, writing and operations, bringing experience from institutions and companies including Caltech, the Smithsonian, Columbia Records, Microsoft and Amazon.</p><p className="lead">Our work has grown through relationships: people who have seen us deliver and stayed in the room. We curate around people who have done the work and care about doing it right.</p><p className="lead">$BUILD.Store is the platform we built so the next generation of that talent has another way to be paid for what their work is worth. The cooperative is the structure. The people are the proof.</p></div>
     </div></section>
     <WhySection />
-    <section className="section"><div className="container">
+    <section className="section about-added"><div className="container">
       <p className="section-label">How we work</p><h2>Three pillars, <span className="work-heading-gradient">one cooperative.</span></h2>
       <p className="lead" style={{ maxWidth: '72ch' }}>Our members work across disciplines. Future Modern curates contributors, vets incoming briefs and assembles teams around the work.</p>
       <div className="grid-3" style={{ marginTop: 'var(--gap-xl)' }}>
@@ -76,7 +76,7 @@ function About() {
         <div className="principle-card"><h3>Professional Services</h3><p>Strategy, legal, finance, operations and management consulting.</p></div>
       </div>
     </div></section>
-    <section className="section"><div className="container grid-2">
+    <section className="section about-added"><div className="container grid-2">
       <div><p className="section-label">The cooperative model</p><h2>Ownership follows <span className="work-heading-gradient">the work.</span></h2></div>
       <div><p className="lead">Venture Labor brings skilled people together to contribute their time and effort, with the upside on what gets shipped belonging to the people who shipped it.</p><p className="lead">Access is earned through invitation, application and vetting, or contribution. Members participate in governance, and the cooperative directs 85% of client revenue to the teams delivering the work.</p><p className="company-resource-links"><a href="/governance">Explore cooperative governance <span aria-hidden="true">→</span></a></p></div>
     </div></section>
@@ -155,14 +155,14 @@ function AboutDetails() {
     ['Do clients need to use Web3?', 'No. Clients can hire the cooperative without using a wallet. Web3 infrastructure supports portable proof of standing and verifiable contribution history.'],
   ]
   return <>
-    <section className="section"><div className="container grid-2">
+    <section className="section about-added"><div className="container grid-2">
       <div><p className="section-label">The contract</p><h2>We call this <span className="work-heading-gradient">Venture Labor.</span></h2></div>
       <div><p className="lead">Venture Capital pools money and goes looking for labor to multiply it. Venture Labor is the inversion: skilled labor pools its time and effort, and the upside on what gets shipped belongs to the people who shipped it.</p><p className="lead">The idea draws on the tradition of patrons supporting artists, with more discipline around contracts, payment and the value workers create.</p><h3>The vetting bar</h3><p className="lead">Craft and shared values both matter. Future Modern vets for people who respect the agreement as well as the work.</p></div>
     </div></section>
-    <section className="section" id="standards"><div className="container"><p className="section-label">The discipline</p><h2>What we say <span className="work-heading-gradient">no to.</span></h2><p className="lead">The commitments that shape how the cooperative works.</p><div className="grid-3" style={{ marginTop: 'var(--gap-xl)' }}>{standards.map(([title, body]) => <div className="principle-card" key={title}><h3>{title}</h3><p>{body}</p></div>)}</div></div></section>
-    <section className="section"><div className="container grid-2"><div><p className="section-label">Structural shift</p><h2>What we <span className="work-heading-gradient">changed.</span></h2></div><div><p className="lead">Contributors receive 85% of contract revenue; the remaining share supports the people who run the deal and cooperative operations.</p><p className="lead">Instead of paying to be seen or bidding against dozens of proposals, contributors submit their work and the cooperative curates qualified matches. Attribution and contribution history continue beyond a single contract.</p><p className="lead">Members submit objective details such as price, timeline and work samples; the cooperative helps frame the work consistently and honestly.</p></div></div></section>
-    <section className="section" id="expertise"><div className="container"><p className="section-label">Our expertise</p><h2>Core <span className="work-heading-gradient">competencies.</span></h2><p className="lead">The disciplines our interdisciplinary network brings to client work.</p><div className="grid-3" style={{ marginTop: 'var(--gap-xl)' }}>{competencies.map(([title, body]) => <div className="principle-card" key={title}><h3>{title}</h3><p>{body}</p></div>)}</div></div></section>
-    <section className="section" id="questions"><div className="container grid-2"><div><p className="section-label">Common questions</p><h2>Questions about <span className="work-heading-gradient">the cooperative.</span></h2></div><div>{questions.map(([question, answer]) => <div key={question} style={{ marginBottom: 'var(--gap-lg)' }}><h3>{question}</h3><p className="lead">{answer}</p></div>)}<p className="company-resource-links"><a href="/governance">Explore the governance framework <span aria-hidden="true">→</span></a></p></div></div></section>
+    <section className="section about-added" id="standards"><div className="container"><p className="section-label">The discipline</p><h2>What we say <span className="work-heading-gradient">no to.</span></h2><p className="lead">The commitments that shape how the cooperative works.</p><div className="grid-2 about-standards" style={{ marginTop: 'var(--gap-xl)' }}>{standards.map(([title, body]) => <div className="step-card about-standard" key={title}><h3>{title}</h3><p>{body}</p></div>)}</div></div></section>
+    <section className="section about-added"><div className="container grid-2"><div><p className="section-label">Structural shift</p><h2>What we <span className="work-heading-gradient">changed.</span></h2></div><div><p className="lead">Contributors receive 85% of contract revenue; the remaining share supports the people who run the deal and cooperative operations.</p><p className="lead">Instead of paying to be seen or bidding against dozens of proposals, contributors submit their work and the cooperative curates qualified matches. Attribution and contribution history continue beyond a single contract.</p><p className="lead">Members submit objective details such as price, timeline and work samples; the cooperative helps frame the work consistently and honestly.</p></div></div></section>
+    <section className="section about-added" id="expertise"><div className="container"><p className="section-label">Our expertise</p><h2>Core <span className="work-heading-gradient">competencies.</span></h2><p className="lead">The disciplines our interdisciplinary network brings to client work.</p><div className="grid-3" style={{ marginTop: 'var(--gap-xl)' }}>{competencies.map(([title, body]) => <div className="principle-card" key={title}><h3>{title}</h3><p>{body}</p></div>)}</div></div></section>
+    <section className="section about-added" id="questions"><div className="container grid-2"><div><p className="section-label">Common questions</p><h2>Questions about <span className="work-heading-gradient">the cooperative.</span></h2></div><div>{questions.map(([question, answer]) => <div className="about-answer" key={question}><h3>{question}</h3><p className="lead">{answer}</p></div>)}<p className="company-resource-links"><a href="/governance">Explore the governance framework <span aria-hidden="true">→</span></a></p></div></div></section>
   </>
 }
 
