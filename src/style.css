@@ -3351,6 +3351,21 @@ h3 {
 .governance-faq-item p { max-width: 75ch; margin-top: var(--gap-sm); color: #c7c4be; font-size: 1rem; line-height: 1.7; }
 .company-cta .hero-cta { justify-content: center; }
 .company-cta .btn { justify-content: center; }
+.about-added h2 { max-width: 19ch; margin-bottom: var(--gap-md); }
+.about-added .lead { max-width: 65ch; color: #c7c4be; line-height: 1.7; }
+.about-added .lead + .lead { margin-top: var(--gap-md); }
+.about-added .lead + h3 { margin-top: var(--gap-lg); }
+.about-added h3 + .lead { margin-top: var(--gap-sm); }
+.about-added .principle-card p, .about-standard p { color: #c7c4be; line-height: 1.65; }
+.about-added .principle-card h3 { color: #a6b5ff; }
+.about-added .principle-card:nth-child(2) h3 { color: #f19ad6; }
+.about-added .principle-card:nth-child(3) h3 { color: #83e1bf; }
+.about-standards { gap: var(--gap-md); }
+.about-standard { display: block; min-height: 0; }
+.about-standard h3 { color: var(--fg); margin-bottom: var(--gap-sm); }
+.about-answer { padding: var(--gap-lg) 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.about-answer:first-child { padding-top: 0; }
+.about-answer h3 { color: var(--fg); }
 @media (max-width: 1050px) {
   .governance-diagram-hint { display: block; }
 }
